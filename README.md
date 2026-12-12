@@ -2,7 +2,13 @@
 
 **A JPEG codec for NVIDIA GPUs whose output is identical to the CPU libraries': decoded pixels equal
 libjpeg-turbo's and encoded files equal Pillow's (libjpeg-turbo), byte for byte.** Every number and every test
-result here is from one PC, a GTX 1070 on Windows 10; the library has not been run on Linux or on newer cards.
+result here is from one PC, a GTX 1070 on Windows 10, unless it says otherwise.
+
+**Since 0.1.0:** a development build (the coming 0.2.0) has run on two rented cards under Linux, an A100 and an RTX
+5090, on 2026-12-04, every output identical to libjpeg-turbo's. Decoding batches on the A100 it was ahead of nvJPEG's
+hardware JPEG engine from 1 MP up (2 MP: 8,508 images/s against 3,161; 24 MP: 834 against 267) and behind it below
+that (0.25 MP: 15,437 against 18,262). These are single runs; 0.2.0 will carry repeated measurements.
+<!-- numbers: development branch, docs/big-gpus.md, "Against libjpeg-turbo and nvJPEG on the A100" (bench/max_throughput.py, commit 8315bae6) -->
 
 ![exact-gpu-jpeg on a GTX 1070: a 30 MP camera photo decodes in 11.3 ms against 164 ms for nvJPEG and 185 ms for libjpeg-turbo on one CPU core; its pixels are identical to libjpeg-turbo on 102 of 102 public test JPEGs, nvJPEG's on 0 of 102.](docs/images/headline.svg)
 
@@ -126,7 +132,8 @@ exact split (Pillow on the CPU threads) did not pay.
 - **Progressive files** go to the CPU decoder, so they cost libjpeg-turbo's decode plus the upload: slower than
   libjpeg-turbo alone (338 to 400 ms against 288 to 358 ms for 8K files). nvJPEG decodes them on the GPU, faster,
   with different pixels.
-- **Cards with a hardware JPEG engine** (A100 class): nvJPEG may well be faster there. Not measured.
+- **Small images on a card with a hardware JPEG engine** (A100 class): in one run of a development build, nvJPEG's
+  engine and libjpeg-turbo on 27 CPU threads decoded more 0.25 MP images a second (18,262 and 24,882 against 15,437).
 <!-- numbers: bench/results/20261118/nvjpeg_direct.json (one at a time, batches); bench/results/20261118/encode.json; bench/results/20261118/idle_gpu.json; bench/results/20261118/public_files.json (progressive); bench/results/20261118/small_image.json (CPU route: medians of 8, limit_at_start 259,010) and bench/results/20261118/reproduce.conditions.json (cpu_below_before_run 166,294) -->
 
 Measured on one PC: an NVIDIA GTX 1070 (2016, 8 GB) and an Intel i7-6700, on Windows 10.
