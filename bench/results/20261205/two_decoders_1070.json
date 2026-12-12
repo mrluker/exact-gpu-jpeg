@@ -1,0 +1,23 @@
+{
+ "what": "decode_batch of 32 generated 6 MP quality 95 4:4:4 JPEGs (4.61 MB each), whole set in one call, for 4 s: one Decoder; two Decoders on two threads with the shared budget off (EGJ_SHARE=0, the 0.1.0 behaviour); two with it on. 3 rounds, the three cells interleaved; images/s",
+ "gpu": "NVIDIA GeForce GTX 1070, driver 560.94",
+ "date": "2026-12-05",
+ "tree": "aced78d1 with the release-0.2.0 changes of d62ab9d7 (before commit)",
+ "cells": {
+  "1 decoder": {
+   "median": 261.4,
+   "min": 260.8,
+   "max": 263.6
+  },
+  "2 decoders, budget off": {
+   "median": 326.0,
+   "min": 325.4,
+   "max": 326.7
+  },
+  "2 decoders, shared budget": {
+   "median": 328.3,
+   "min": 327.6,
+   "max": 328.3
+  }
+ }
+}

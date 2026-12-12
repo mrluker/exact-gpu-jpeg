@@ -1,0 +1,4703 @@
+{
+ "measured": "2026-12-06 02:40:19",
+ "script": "bench/max_throughput.py",
+ "args": {
+  "out": "max_throughput_1070.json",
+  "no_download": true,
+  "sizes": [
+   0.05,
+   0.25,
+   2.0,
+   6.0,
+   24.0
+  ],
+  "n": 64,
+  "batches": "64",
+  "streams": "1",
+  "seconds": 2.0,
+  "quick": false,
+  "no_nvjpeg": false,
+  "no_hybrid": true,
+  "no_host": true,
+  "sets": "0.05mp_q90_420,0.25mp_q90_420,2mp_q90_420,6mp_q90_420,24mp_q90_420,public_q95_420",
+  "sweep": true,
+  "rounds": 3,
+  "n_auto": true
+ },
+ "env": {
+  "gpu": "NVIDIA GeForce GTX 1070, driver 560.94",
+  "compute_capability": "6.1",
+  "memory_mb": 8191,
+  "cpus": {
+   "count": 8,
+   "decided_by": "os.cpu_count",
+   "os_cpu_count": 8
+  },
+  "affinity": null,
+  "cpu": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+  "python": "3.12.10",
+  "exact_gpu_jpeg": "0.2.0",
+  "cupy": "14.2.0",
+  "simplejpeg": "1.9.0",
+  "egj_env": {},
+  "numpy_madvise_hugepage": null,
+  "torch": "2.14.1+cu126",
+  "torchvision": "0.29.1+cu126",
+  "nvml_sampler": true
+ },
+ "device_report": {
+  "device": 0,
+  "gpu": "NVIDIA GeForce GTX 1070, driver 560.94",
+  "compute_capability": "6.1",
+  "total_memory_mb": 8191,
+  "free_memory_mb": 7203,
+  "cuda_runtime": "12.9",
+  "nvrtc": "12.9",
+  "derived_settings": {
+   "memory_budget_share": 0.9,
+   "batch_data_bytes": 67106816
+  },
+  "minimum_compute_capability": "5.0",
+  "self_check": {
+   "decode": "passed",
+   "batch": "passed",
+   "encode": "passed",
+   "fast_dct": "passed",
+   "fast_upsample": "passed",
+   "output": "passed"
+  },
+  "gpu_path": "on",
+  "copy_check": {
+   "packed": "not run yet"
+  },
+  "cpu_below": {
+   "pixels": 151900,
+   "source": "saved",
+   "settings_file": "<settings file>",
+   "crossing": 151900
+  },
+  "cpu_decoder": "simplejpeg 1.9.0 (accurate and fast modes)",
+  "work_sizing": {
+   "resident_threads": 30720,
+   "reference_resident_threads": 30720,
+   "chunk_shift": 0,
+   "chunk_bits": {
+    "under 200 KB": 1024,
+    "200 KB to 6 MB": 2048,
+    "6 MB and more": 8192
+   },
+   "pinned": false,
+   "simulated_sms": null
+  },
+  "suggested_in_flight": 2,
+  "cpus": {
+   "count": 8,
+   "decided_by": "os.cpu_count",
+   "os_cpu_count": 8
+  },
+  "tuning": {
+   "mode": "background",
+   "pinned_by": null,
+   "key": "NVIDIA GeForce GTX 1070, driver 560.94 | cc 61 | 15 SMs | exact-gpu-jpeg 0.2.0 | tune 3",
+   "state": "measured earlier (settings file)",
+   "single": {},
+   "batch": {},
+   "sets_and_in_flight": {},
+   "gains": {
+    "single under 32.768 KB": 0.0,
+    "single 32.768 KB to 131.072 KB": 0.0,
+    "single 131.072 KB to 524.288 KB": 0.0,
+    "single 524.288 KB to 2.09715 MB": 0.0,
+    "single 2.09715 MB to 8.38861 MB": 0.0,
+    "single 8.38861 MB to 33.5544 MB": 0.0,
+    "single 33.5544 MB and more": 0.0,
+    "batch under 262.144 KB": 0.24,
+    "batch 262.144 KB to 2.09715 MB": 0.26,
+    "batch 2.09715 MB to 8.38861 MB": 0.259,
+    "batch 8.38861 MB and more": 0.0,
+    "flow under 262.144 KB": 0.0,
+    "flow 262.144 KB to 2.09715 MB": 0.228,
+    "flow 2.09715 MB to 8.38861 MB": -0.001,
+    "flow 8.38861 MB and more": 0.234
+   },
+   "confirm": {
+    "single under 32.768 KB": {
+     "kept": false,
+     "gain": -0.0611,
+     "noise": 0.1349,
+     "why": "side by side, 3 interleaved rounds: -6.1% against the rule, noise 13.5%: not more than the noise and 3%, the rule stays",
+     "unit": "ms",
+     "rule": [
+      2.532,
+      2.875,
+      2.54
+     ],
+     "tuned": [
+      2.551,
+      2.899,
+      2.705
+     ]
+    },
+    "single 131.072 KB to 524.288 KB": {
+     "kept": false,
+     "gain": -0.1109,
+     "noise": 0.1221,
+     "why": "side by side, 3 interleaved rounds: -11.1% against the rule, noise 12.2%: not more than the noise and 3%, the rule stays",
+     "unit": "ms",
+     "rule": [
+      3.638,
+      3.825,
+      3.58
+     ],
+     "tuned": [
+      4.093,
+      4.411,
+      3.911
+     ]
+    },
+    "single 524.288 KB to 2.09715 MB": {
+     "kept": false,
+     "gain": -0.0526,
+     "noise": 0.0376,
+     "why": "side by side, 3 interleaved rounds: -5.3% against the rule, noise 3.8%: not more than the noise and 3%, the rule stays",
+     "unit": "ms",
+     "rule": [
+      12.892,
+      12.724,
+      13.208
+     ],
+     "tuned": [
+      13.49,
+      13.608,
+      13.726
+     ]
+    },
+    "single 2.09715 MB to 8.38861 MB": {
+     "kept": false,
+     "gain": -0.0643,
+     "noise": 0.0117,
+     "why": "side by side, 3 interleaved rounds: -6.4% against the rule, noise 1.2%: not more than the noise and 3%, the rule stays",
+     "unit": "ms",
+     "rule": [
+      28.625,
+      28.292,
+      28.547
+     ],
+     "tuned": [
+      30.509,
+      30.452,
+      30.807
+     ]
+    },
+    "single 8.38861 MB to 33.5544 MB": {
+     "kept": false,
+     "gain": -0.0404,
+     "noise": 0.0102,
+     "why": "side by side, 3 interleaved rounds: -4.0% against the rule, noise 1.0%: not more than the noise and 3%, the rule stays",
+     "unit": "ms",
+     "rule": [
+      29.097,
+      29.211,
+      29.359
+     ],
+     "tuned": [
+      30.441,
+      30.327,
+      30.638
+     ]
+    },
+    "single 33.5544 MB and more": {
+     "kept": false,
+     "gain": -0.0116,
+     "noise": 0.0082,
+     "why": "side by side, 3 interleaved rounds: -1.2% against the rule, noise 0.8%: not more than the noise and 3%, the rule stays",
+     "unit": "ms",
+     "rule": [
+      85.652,
+      85.491,
+      85.514
+     ],
+     "tuned": [
+      86.516,
+      87.222,
+      86.514
+     ]
+    },
+    "batch under 262.144 KB": {
+     "kept": false,
+     "gain": -0.0707,
+     "noise": 0.0461,
+     "why": "side by side, 3 interleaved rounds: -7.1% against the rule, noise 4.6%: not more than the noise and 3%, the rule stays",
+     "unit": "images/s",
+     "rule": [
+      13119.1,
+      13654.6,
+      13050.3
+     ],
+     "tuned": [
+      12213.2,
+      12158.2,
+      12191.2
+     ]
+    },
+    "batch 262.144 KB to 2.09715 MB": {
+     "kept": false,
+     "gain": 0.0149,
+     "noise": 0.0319,
+     "why": "side by side, 3 interleaved rounds: +1.5% against the rule, noise 3.2%: not more than the noise and 3%, the rule stays",
+     "unit": "images/s",
+     "rule": [
+      1693.4,
+      1748.1,
+      1749.1
+     ],
+     "tuned": [
+      1776.0,
+      1773.0,
+      1774.1
+     ]
+    },
+    "batch 2.09715 MB to 8.38861 MB": {
+     "kept": false,
+     "gain": -0.0282,
+     "noise": 0.0587,
+     "why": "side by side, 3 interleaved rounds: -2.8% against the rule, noise 5.9%: not more than the noise and 3%, the rule stays",
+     "unit": "images/s",
+     "rule": [
+      233.6,
+      220.3,
+      227.4
+     ],
+     "tuned": [
+      221.0,
+      217.3,
+      221.7
+     ]
+    },
+    "batch 8.38861 MB and more": {
+     "kept": false,
+     "gain": 0.0684,
+     "noise": 0.2659,
+     "why": "side by side, 3 interleaved rounds: +6.8% against the rule, noise 26.6%: not more than the noise and 3%, the rule stays",
+     "unit": "images/s",
+     "rule": [
+      56.5,
+      55.7,
+      50.9
+     ],
+     "tuned": [
+      59.5,
+      75.1,
+      59.3
+     ]
+    }
+   },
+   "times_ms": {
+    "single under 32.768 KB": {
+     "1024": 2.759,
+     "2048": 2.549,
+     "4096": 2.928
+    },
+    "single 32.768 KB to 131.072 KB": {
+     "1024": 3.365,
+     "2048": 3.58,
+     "512": 3.353
+    },
+    "single 131.072 KB to 524.288 KB": {
+     "1024": 4.726,
+     "2048": 4.16,
+     "4096": 4.9
+    },
+    "single 524.288 KB to 2.09715 MB": {
+     "2048": 18.572,
+     "4096": 13.444,
+     "8192": 14.446
+    },
+    "single 2.09715 MB to 8.38861 MB": {
+     "2048": 42.298,
+     "4096": 31.417,
+     "8192": 31.8
+    },
+    "single 8.38861 MB to 33.5544 MB": {
+     "8192": 36.934,
+     "16384": 30.118
+    },
+    "single 33.5544 MB and more": {
+     "8192": 100.308,
+     "16384": 85.946
+    },
+    "batch under 262.144 KB": {
+     "2048": 10.503,
+     "4096": 7.982,
+     "8192": 7.872
+    },
+    "batch 262.144 KB to 2.09715 MB": {
+     "8192": 62.155,
+     "16384": 46.02
+    },
+    "batch 2.09715 MB to 8.38861 MB": {
+     "8192": 75.141,
+     "16384": 55.686
+    },
+    "batch 8.38861 MB and more": {
+     "8192": 128.751,
+     "16384": 146.863,
+     "4096": 147.955
+    },
+    "flow under 262.144 KB (images/s)": {
+     "1 a set x 1": 1083.7,
+     "1 a set x 2": 883.9,
+     "1 a set x 4": 872.8,
+     "8 a set x 1": 4591.6,
+     "8 a set x 2": 3060.6,
+     "8 a set x 4": 2685.2,
+     "16 a set x 1": 6899.4,
+     "16 a set x 2": 5230.5,
+     "16 a set x 4": 4598.2,
+     "32 a set x 1": 7664.0,
+     "32 a set x 2": 7490.0,
+     "32 a set x 4": 7138.6,
+     "64 a set x 1": 8061.0,
+     "64 a set x 2": 13181.5,
+     "64 a set x 4": 12959.5,
+     "fastest": "64 a set x 2: 13181 images/s"
+    },
+    "flow 262.144 KB to 2.09715 MB (images/s)": {
+     "1 a set x 1": 466.2,
+     "1 a set x 2": 492.8,
+     "1 a set x 4": 495.9,
+     "8 a set x 1": 1252.3,
+     "8 a set x 2": 1466.1,
+     "8 a set x 4": 1346.8,
+     "16 a set x 1": 1291.2,
+     "16 a set x 2": 1326.0,
+     "16 a set x 4": 1314.3,
+     "32 a set x 1": 1353.9,
+     "32 a set x 2": 1628.9,
+     "32 a set x 4": 1254.5,
+     "64 a set x 1": 1132.5,
+     "64 a set x 2": 1700.0,
+     "64 a set x 4": 1085.3,
+     "fastest": "64 a set x 2: 1700 images/s"
+    },
+    "flow 2.09715 MB to 8.38861 MB (images/s)": {
+     "1 a set x 1": 219.2,
+     "1 a set x 2": 226.8,
+     "1 a set x 4": 201.9,
+     "8 a set x 1": 280.5,
+     "8 a set x 2": 289.1,
+     "8 a set x 4": 199.6,
+     "16 a set x 1": 243.2,
+     "16 a set x 2": 280.6,
+     "16 a set x 4": 198.3,
+     "fastest": "8 a set x 2: 289 images/s",
+     "chosen": "8 a set x 1: 280 images/s, within 3% of the fastest: fewer in flight, then smaller sets"
+    },
+    "flow 8.38861 MB and more (images/s)": {
+     "1 a set x 1": 68.4,
+     "1 a set x 2": 54.6,
+     "1 a set x 4": 17.1,
+     "8 a set x 1": 59.3,
+     "8 a set x 2": 54.5,
+     "8 a set x 4": 31.1,
+     "fastest": "1 a set x 1: 68 images/s"
+    }
+   },
+   "skipped": [],
+   "seconds": 70.0,
+   "measured": "2026-12-06 01:31",
+   "values": {
+    "single chunk bits, under 32.768 KB": {
+     "value": 1024,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -6.1% against the rule, noise 13.5%: not more than the noise and 3%, the rule stays"
+    },
+    "single chunk bits, 32.768 KB to 131.072 KB": {
+     "value": 1024,
+     "source": "default (the fixed rule)"
+    },
+    "single chunk bits, 131.072 KB to 524.288 KB": {
+     "value": 1024,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -11.1% against the rule, noise 12.2%: not more than the noise and 3%, the rule stays"
+    },
+    "single chunk bits, 524.288 KB to 2.09715 MB": {
+     "value": 2048,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -5.3% against the rule, noise 3.8%: not more than the noise and 3%, the rule stays"
+    },
+    "single chunk bits, 2.09715 MB to 8.38861 MB": {
+     "value": 2048,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -6.4% against the rule, noise 1.2%: not more than the noise and 3%, the rule stays"
+    },
+    "single chunk bits, 8.38861 MB to 33.5544 MB": {
+     "value": 8192,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -4.0% against the rule, noise 1.0%: not more than the noise and 3%, the rule stays"
+    },
+    "single chunk bits, 33.5544 MB and more": {
+     "value": 8192,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -1.2% against the rule, noise 0.8%: not more than the noise and 3%, the rule stays"
+    },
+    "batch chunk bits, under 262.144 KB": {
+     "value": 1024,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -7.1% against the rule, noise 4.6%: not more than the noise and 3%, the rule stays"
+    },
+    "batch chunk bits, 262.144 KB to 2.09715 MB": {
+     "value": 2048,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: +1.5% against the rule, noise 3.2%: not more than the noise and 3%, the rule stays"
+    },
+    "batch chunk bits, 2.09715 MB to 8.38861 MB": {
+     "value": 2048,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: -2.8% against the rule, noise 5.9%: not more than the noise and 3%, the rule stays"
+    },
+    "batch chunk bits, 8.38861 MB and more": {
+     "value": 8192,
+     "source": "default (the fixed rule): side by side, 3 interleaved rounds: +6.8% against the rule, noise 26.6%: not more than the noise and 3%, the rule stays"
+    },
+    "batch set images, under 262.144 KB": {
+     "value": "as many as fit",
+     "source": "default: side by side, 3 interleaved rounds: -7.1% against the rule, noise 4.6%: not more than the noise and 3%, the rule stays"
+    },
+    "in flight, under 262.144 KB": {
+     "value": 2,
+     "source": "default (the rule): side by side, 3 interleaved rounds: -7.1% against the rule, noise 4.6%: not more than the noise and 3%, the rule stays"
+    },
+    "batch set images, 262.144 KB to 2.09715 MB": {
+     "value": "as many as fit",
+     "source": "default: side by side, 3 interleaved rounds: +1.5% against the rule, noise 3.2%: not more than the noise and 3%, the rule stays"
+    },
+    "in flight, 262.144 KB to 2.09715 MB": {
+     "value": 2,
+     "source": "default (the rule): side by side, 3 interleaved rounds: +1.5% against the rule, noise 3.2%: not more than the noise and 3%, the rule stays"
+    },
+    "batch set images, 2.09715 MB to 8.38861 MB": {
+     "value": "as many as fit",
+     "source": "default: side by side, 3 interleaved rounds: -2.8% against the rule, noise 5.9%: not more than the noise and 3%, the rule stays"
+    },
+    "in flight, 2.09715 MB to 8.38861 MB": {
+     "value": 2,
+     "source": "default (the rule): side by side, 3 interleaved rounds: -2.8% against the rule, noise 5.9%: not more than the noise and 3%, the rule stays"
+    },
+    "batch set images, 8.38861 MB and more": {
+     "value": "as many as fit",
+     "source": "default: side by side, 3 interleaved rounds: +6.8% against the rule, noise 26.6%: not more than the noise and 3%, the rule stays"
+    },
+    "in flight, 8.38861 MB and more": {
+     "value": 2,
+     "source": "default (the rule): side by side, 3 interleaved rounds: +6.8% against the rule, noise 26.6%: not more than the noise and 3%, the rule stays"
+    }
+   }
+  }
+ },
+ "sets": {
+  "0.05mp_q90_420": {
+   "files": 64,
+   "megapixels": 0.05,
+   "bytes_per_pixel": 0.316,
+   "jpeg_bytes": 1013242,
+   "runs": [
+    {
+     "config": "exact-gpu-jpeg, GPU (Decoder.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 1.043,
+     "ms_mean": 1.229,
+     "ms_p90": 2.26,
+     "calls": 813,
+     "images_per_s": 813.7
+    },
+    {
+     "config": "exact-gpu-jpeg, default route (egj.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 0.562,
+     "ms_mean": 0.576,
+     "ms_p90": 0.638,
+     "calls": 1732,
+     "images_per_s": 1736.1,
+     "route": "cpu",
+     "reason": "small image: one image this small decodes faster on the CPU",
+     "cpu_below": {
+      "pixels": 151900,
+      "source": "saved",
+      "settings_file": "<settings file>",
+      "crossing": 151900
+     }
+    },
+    {
+     "config": "libjpeg-turbo, 1 thread",
+     "kind": "latency",
+     "engine": "libjpeg-turbo",
+     "ms": 0.253,
+     "ms_mean": 0.266,
+     "ms_p90": 0.321,
+     "calls": 2000,
+     "images_per_s": 3759.4
+    },
+    {
+     "config": "nvJPEG nvjpegDecode DEFAULT",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "DEFAULT",
+     "identical_images": 0,
+     "max_abs_diff": 66,
+     "ms": 0.393,
+     "ms_mean": 0.408,
+     "ms_p90": 0.487,
+     "calls": 2000,
+     "images_per_s": 2451.0
+    },
+    {
+     "config": "nvJPEG nvjpegDecode HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 66,
+     "ms": 0.389,
+     "ms_mean": 0.404,
+     "ms_p90": 0.477,
+     "calls": 2000,
+     "images_per_s": 2475.2
+    },
+    {
+     "config": "nvJPEG nvjpegDecode GPU_HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 66,
+     "ms": 0.391,
+     "ms_mean": 0.407,
+     "ms_p90": 0.483,
+     "calls": 2000,
+     "images_per_s": 2457.0
+    },
+    {
+     "config": "torchvision decode_jpeg, one image",
+     "kind": "latency",
+     "engine": "torchvision",
+     "ms": 0.524,
+     "ms_mean": 0.549,
+     "ms_p90": 0.666,
+     "calls": 1816,
+     "images_per_s": 1821.5
+    },
+    {
+     "config": "exact-gpu-jpeg B=64 S=1 device (median of 3 rounds, 14,076-14,398)",
+     "images": 28288,
+     "seconds": 2.004,
+     "images_per_s": 14115.2,
+     "megapixels_per_s": 706.4,
+     "jpeg_mb_per_s": 223.5,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      28288
+     ],
+     "timeline": {
+      "stream_busy_pct": 99.9,
+      "gpu_ms": 2003.6,
+      "calls": 442,
+      "first_start_ms": 0.0
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 40.0,
+      "mem": 5.0,
+      "pwr": 59.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 39.4,
+      "mem": 4.9,
+      "pwr": 59.5,
+      "rxpci": 0.5,
+      "txpci": 0.0,
+      "pclk": 1873,
+      "sm_min": 37
+     },
+     "kind": "ours",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      2048
+     ],
+     "one_by_one": {},
+     "round": 1,
+     "images_per_s_min": 14075.9,
+     "images_per_s_max": 14398.3,
+     "rounds": [
+      14075.9,
+      14115.2,
+      14398.3
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto: all 64 in one call x 1 (suggested_in_flight) (median of 6 runs, 14,239-14,409)",
+     "images": 28672,
+     "seconds": 2.001,
+     "images_per_s": 14329.0,
+     "megapixels_per_s": 717.1,
+     "jpeg_mb_per_s": 226.9,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      28672
+     ],
+     "timeline": {
+      "stream_busy_pct": 99.9,
+      "gpu_ms": 2000.4,
+      "calls": 448,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 39.3,
+      "mem": 4.9,
+      "pwr": 59.4,
+      "rxpci": 0.5,
+      "txpci": 0.1,
+      "pclk": 1873,
+      "sm_min": 37
+     },
+     "kind": "auto",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      2048
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 14239.0,
+     "images_per_s_max": 14408.6,
+     "rounds": [
+      14408.6,
+      14329.0,
+      14275.6,
+      14381.5,
+      14252.8,
+      14239.0
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto, fixed rule (EGJ_TUNE=off): all 64 in one call x 1 (median of 3 runs, 14,178-14,361)",
+     "images": 28608,
+     "seconds": 2.0,
+     "images_per_s": 14301.4,
+     "megapixels_per_s": 715.8,
+     "jpeg_mb_per_s": 226.4,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      28608
+     ],
+     "timeline": {
+      "stream_busy_pct": 99.9,
+      "gpu_ms": 1999.9,
+      "calls": 447,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 39.8,
+      "mem": 5,
+      "pwr": 60.1,
+      "rxpci": 0.5,
+      "txpci": 0.0,
+      "pclk": 1873,
+      "sm_min": 38
+     },
+     "kind": "auto_rule",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      2048
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 14178.2,
+     "images_per_s_max": 14361.1,
+     "rounds": [
+      14301.4,
+      14361.1,
+      14178.2
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 1 threads (median of 3 rounds, 4,078-4,105)",
+     "images": 8199,
+     "seconds": 2.0,
+     "images_per_s": 4099.0,
+     "megapixels_per_s": 205.1,
+     "jpeg_mb_per_s": 64.9,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      8199
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 8,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 44.6,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 1,
+     "verified": "reference",
+     "images_per_s_min": 4077.6,
+     "images_per_s_max": 4105.0,
+     "rounds": [
+      4077.6,
+      4099.0,
+      4105.0
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 8 threads (median of 3 rounds, 19,122-19,363)",
+     "images": 38325,
+     "seconds": 2.0,
+     "images_per_s": 19157.7,
+     "megapixels_per_s": 958.8,
+     "jpeg_mb_per_s": 303.3,
+     "cpu_cores_used": 7.4,
+     "per_worker": [
+      4816,
+      4837,
+      4795,
+      4794,
+      4817,
+      4754,
+      4803,
+      4709
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 12,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 44.7,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 8,
+     "verified": "reference",
+     "images_per_s_min": 19121.6,
+     "images_per_s_max": 19363.0,
+     "rounds": [
+      19363.0,
+      19157.7,
+      19121.6
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=1 (median of 3 rounds, 2,193-2,682)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.148,
+     "images": 5376,
+     "seconds": 2.01,
+     "images_per_s": 2674.9,
+     "megapixels_per_s": 133.9,
+     "jpeg_mb_per_s": 42.3,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      5376
+     ],
+     "timeline": {
+      "stream_busy_pct": 43.8,
+      "gpu_ms": 1996.2,
+      "calls": 84,
+      "first_start_ms": -1996.33
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 12.0,
+      "mem": 1.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 11.6,
+      "mem": 1,
+      "pwr": 46.4,
+      "rxpci": 0.7,
+      "txpci": 0.1,
+      "pclk": 1873,
+      "sm_min": 11
+     },
+     "images_per_s_min": 2193.3,
+     "images_per_s_max": 2681.7,
+     "rounds": [
+      2193.3,
+      2674.9,
+      2681.7
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=2 (median of 3 rounds, 2,754-4,306)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.148,
+     "images": 7680,
+     "seconds": 2.021,
+     "images_per_s": 3800.8,
+     "megapixels_per_s": 190.2,
+     "jpeg_mb_per_s": 60.2,
+     "cpu_cores_used": 1.58,
+     "per_worker": [
+      3840,
+      3840
+     ],
+     "timeline": {
+      "stream_busy_pct": 70.6,
+      "gpu_ms": 2003.0,
+      "calls": 120,
+      "first_start_ms": -2003.17
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 17.0,
+      "mem": 2.0,
+      "pwr": 47.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1873.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 17.5,
+      "mem": 2,
+      "pwr": 48.3,
+      "rxpci": 1.0,
+      "txpci": 0.1,
+      "pclk": 1873,
+      "sm_min": 16
+     },
+     "images_per_s_min": 2754.5,
+     "images_per_s_max": 4306.3,
+     "rounds": [
+      2754.5,
+      4306.3,
+      3800.8
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=1 (median of 3 rounds, 1,970-2,667)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.148,
+     "images": 5248,
+     "seconds": 2.007,
+     "images_per_s": 2615.3,
+     "megapixels_per_s": 130.9,
+     "jpeg_mb_per_s": 41.4,
+     "cpu_cores_used": 1.04,
+     "per_worker": [
+      5248
+     ],
+     "timeline": {
+      "stream_busy_pct": 45.2,
+      "gpu_ms": 1989.7,
+      "calls": 82,
+      "first_start_ms": -1989.81
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 13.0,
+      "mem": 1.0,
+      "pwr": 31.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1088.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 12.5,
+      "mem": 1,
+      "pwr": 37.3,
+      "rxpci": 0.7,
+      "txpci": 0.1,
+      "pclk": 1411.2,
+      "sm_min": 12
+     },
+     "images_per_s_min": 1970.0,
+     "images_per_s_max": 2666.6,
+     "rounds": [
+      1970.0,
+      2666.6,
+      2615.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=2 (median of 3 rounds, 2,670-3,832)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.148,
+     "images": 7168,
+     "seconds": 2.011,
+     "images_per_s": 3563.9,
+     "megapixels_per_s": 178.4,
+     "jpeg_mb_per_s": 56.4,
+     "cpu_cores_used": 1.56,
+     "per_worker": [
+      3584,
+      3584
+     ],
+     "timeline": {
+      "stream_busy_pct": 77.9,
+      "gpu_ms": 1997.7,
+      "calls": 112,
+      "first_start_ms": -1997.83
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 28.0,
+      "mem": 7.0,
+      "pwr": 13.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 721.0,
+      "mclk": 810.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 20.4,
+      "mem": 3,
+      "pwr": 27.1,
+      "rxpci": 1.0,
+      "txpci": 0.1,
+      "pclk": 996.2,
+      "sm_min": 18
+     },
+     "images_per_s_min": 2670.2,
+     "images_per_s_max": 3831.9,
+     "rounds": [
+      2670.2,
+      3831.9,
+      3563.9
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=1 (median of 3 rounds, 3,574-3,754)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.149,
+     "images": 7360,
+     "seconds": 2.005,
+     "images_per_s": 3670.0,
+     "megapixels_per_s": 183.7,
+     "jpeg_mb_per_s": 58.1,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      7360
+     ],
+     "timeline": {
+      "stream_busy_pct": 98.1,
+      "gpu_ms": 2004.8,
+      "calls": 115,
+      "first_start_ms": -5.04
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 84.2,
+      "mem": 11.8,
+      "pwr": 57.3,
+      "rxpci": 0.1,
+      "txpci": 0.0,
+      "pclk": 1868.2,
+      "sm_min": 83
+     },
+     "images_per_s_min": 3574.1,
+     "images_per_s_max": 3754.5,
+     "rounds": [
+      3670.0,
+      3754.5,
+      3574.1
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=2 (median of 3 rounds, 3,890-3,905)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.149,
+     "images": 7872,
+     "seconds": 2.021,
+     "images_per_s": 3895.9,
+     "megapixels_per_s": 195.0,
+     "jpeg_mb_per_s": 61.7,
+     "cpu_cores_used": 2.0,
+     "per_worker": [
+      3968,
+      3904
+     ],
+     "timeline": {
+      "stream_busy_pct": 99.9,
+      "gpu_ms": 2019.8,
+      "calls": 123,
+      "first_start_ms": -8.26
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 88.2,
+      "mem": 12.1,
+      "pwr": 58.8,
+      "rxpci": 0.1,
+      "txpci": 0.0,
+      "pclk": 1873,
+      "sm_min": 87
+     },
+     "images_per_s_min": 3890.0,
+     "images_per_s_max": 3905.2,
+     "rounds": [
+      3895.9,
+      3905.2,
+      3890.0
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=32 (median of 3 rounds, 2,541-2,553)",
+     "kind": "torchvision",
+     "batch": 32,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.148,
+     "images": 5120,
+     "seconds": 2.013,
+     "images_per_s": 2544.1,
+     "megapixels_per_s": 127.3,
+     "jpeg_mb_per_s": 40.3,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      5120
+     ],
+     "nvml": {
+      "samples": 16,
+      "sm": 10.6,
+      "mem": 1,
+      "pwr": 46.1,
+      "rxpci": 0.7,
+      "txpci": 0.1,
+      "pclk": 1873,
+      "sm_min": 10
+     },
+     "images_per_s_min": 2541.3,
+     "images_per_s_max": 2552.7,
+     "rounds": [
+      2552.7,
+      2541.3,
+      2544.1
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=64 (median of 3 rounds, 2,536-2,562)",
+     "kind": "torchvision",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 70,
+     "mean_abs_diff": 1.148,
+     "images": 5120,
+     "seconds": 2.006,
+     "images_per_s": 2552.0,
+     "megapixels_per_s": 127.7,
+     "jpeg_mb_per_s": 40.4,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      5120
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 11.0,
+      "mem": 1.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1873.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 10.4,
+      "mem": 1,
+      "pwr": 46.0,
+      "rxpci": 0.7,
+      "txpci": 0.1,
+      "pclk": 1873,
+      "sm_min": 10
+     },
+     "images_per_s_min": 2535.6,
+     "images_per_s_max": 2561.5,
+     "rounds": [
+      2552.0,
+      2535.6,
+      2561.5
+     ]
+    }
+   ]
+  },
+  "0.25mp_q90_420": {
+   "files": 64,
+   "megapixels": 0.25,
+   "bytes_per_pixel": 0.263,
+   "jpeg_bytes": 4238369,
+   "runs": [
+    {
+     "config": "exact-gpu-jpeg, GPU (Decoder.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 1.142,
+     "ms_mean": 1.156,
+     "ms_p90": 1.25,
+     "calls": 865,
+     "images_per_s": 865.1
+    },
+    {
+     "config": "exact-gpu-jpeg, default route (egj.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 1.156,
+     "ms_mean": 1.163,
+     "ms_p90": 1.248,
+     "calls": 859,
+     "images_per_s": 859.8,
+     "route": "gpu",
+     "reason": null,
+     "cpu_below": {
+      "pixels": 151900,
+      "source": "saved",
+      "settings_file": "<settings file>",
+      "crossing": 151900
+     }
+    },
+    {
+     "config": "libjpeg-turbo, 1 thread",
+     "kind": "latency",
+     "engine": "libjpeg-turbo",
+     "ms": 1.116,
+     "ms_mean": 1.123,
+     "ms_p90": 1.285,
+     "calls": 890,
+     "images_per_s": 890.5
+    },
+    {
+     "config": "nvJPEG nvjpegDecode DEFAULT",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "DEFAULT",
+     "identical_images": 0,
+     "max_abs_diff": 79,
+     "ms": 1.334,
+     "ms_mean": 1.334,
+     "ms_p90": 1.486,
+     "calls": 749,
+     "images_per_s": 749.6
+    },
+    {
+     "config": "nvJPEG nvjpegDecode HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 79,
+     "ms": 1.332,
+     "ms_mean": 1.334,
+     "ms_p90": 1.484,
+     "calls": 749,
+     "images_per_s": 749.6
+    },
+    {
+     "config": "nvJPEG nvjpegDecode GPU_HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 79,
+     "ms": 1.331,
+     "ms_mean": 1.329,
+     "ms_p90": 1.484,
+     "calls": 752,
+     "images_per_s": 752.4
+    },
+    {
+     "config": "torchvision decode_jpeg, one image",
+     "kind": "latency",
+     "engine": "torchvision",
+     "ms": 1.502,
+     "ms_mean": 1.508,
+     "ms_p90": 1.688,
+     "calls": 663,
+     "images_per_s": 663.1
+    },
+    {
+     "config": "exact-gpu-jpeg B=64 S=1 device (median of 3 rounds, 7,495-7,573)",
+     "images": 15104,
+     "seconds": 2.004,
+     "images_per_s": 7536.3,
+     "megapixels_per_s": 1894.1,
+     "jpeg_mb_per_s": 499.1,
+     "cpu_cores_used": 1.08,
+     "per_worker": [
+      15104
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2003.7,
+      "calls": 236,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 59.6,
+      "mem": 13.9,
+      "pwr": 79.7,
+      "rxpci": 0.9,
+      "txpci": 0.1,
+      "pclk": 1873,
+      "sm_min": 56
+     },
+     "kind": "ours",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      2048
+     ],
+     "one_by_one": {},
+     "round": 1,
+     "images_per_s_min": 7495.3,
+     "images_per_s_max": 7572.8,
+     "rounds": [
+      7495.3,
+      7536.3,
+      7572.8
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto: all 64 in one call x 1 (suggested_in_flight) (median of 6 runs, 7,435-7,538)",
+     "images": 15104,
+     "seconds": 2.006,
+     "images_per_s": 7530.9,
+     "megapixels_per_s": 1892.7,
+     "jpeg_mb_per_s": 498.7,
+     "cpu_cores_used": 1.2,
+     "per_worker": [
+      15104
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2005.0,
+      "calls": 236,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 59.9,
+      "mem": 13.9,
+      "pwr": 81.2,
+      "rxpci": 0.9,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 56
+     },
+     "kind": "auto",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      2048
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 7434.9,
+     "images_per_s_max": 7538.4,
+     "rounds": [
+      7537.7,
+      7434.9,
+      7538.4,
+      7530.9,
+      7490.5,
+      7500.5
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto, fixed rule (EGJ_TUNE=off): all 64 in one call x 1 (median of 3 runs, 7,492-7,551)",
+     "images": 15104,
+     "seconds": 2.008,
+     "images_per_s": 7523.1,
+     "megapixels_per_s": 1890.8,
+     "jpeg_mb_per_s": 498.2,
+     "cpu_cores_used": 1.09,
+     "per_worker": [
+      15104
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2007.1,
+      "calls": 236,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 59.5,
+      "mem": 13.9,
+      "pwr": 79.4,
+      "rxpci": 0.9,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 58
+     },
+     "kind": "auto_rule",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      2048
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 7491.7,
+     "images_per_s_max": 7550.9,
+     "rounds": [
+      7523.1,
+      7491.7,
+      7550.9
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 1 threads (median of 3 rounds, 972-975)",
+     "images": 1949,
+     "seconds": 2.001,
+     "images_per_s": 974.2,
+     "megapixels_per_s": 244.8,
+     "jpeg_mb_per_s": 64.5,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      1949
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 7,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 45.5,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 1,
+     "verified": "reference",
+     "images_per_s_min": 971.9,
+     "images_per_s_max": 975.1,
+     "rounds": [
+      974.2,
+      975.1,
+      971.9
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 8 threads (median of 3 rounds, 4,811-4,929)",
+     "images": 9793,
+     "seconds": 2.002,
+     "images_per_s": 4892.7,
+     "megapixels_per_s": 1229.7,
+     "jpeg_mb_per_s": 324.0,
+     "cpu_cores_used": 7.78,
+     "per_worker": [
+      1241,
+      1228,
+      1210,
+      1214,
+      1229,
+      1233,
+      1201,
+      1237
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 8,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 45.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 8,
+     "verified": "reference",
+     "images_per_s_min": 4810.7,
+     "images_per_s_max": 4928.7,
+     "rounds": [
+      4810.7,
+      4928.7,
+      4892.7
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=1 (median of 3 rounds, 863-878)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.012,
+     "images": 1792,
+     "seconds": 2.074,
+     "images_per_s": 864.1,
+     "megapixels_per_s": 217.2,
+     "jpeg_mb_per_s": 57.2,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      1792
+     ],
+     "timeline": {
+      "stream_busy_pct": 32.0,
+      "gpu_ms": 2023.2,
+      "calls": 28,
+      "first_start_ms": -2023.29
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 16.0,
+      "mem": 2.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 2.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 17.5,
+      "mem": 2,
+      "pwr": 47.7,
+      "rxpci": 1.3,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 15
+     },
+     "images_per_s_min": 863.4,
+     "images_per_s_max": 878.3,
+     "rounds": [
+      863.4,
+      878.3,
+      864.1
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=2 (median of 3 rounds, 1,453-1,545)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.012,
+     "images": 3200,
+     "seconds": 2.073,
+     "images_per_s": 1543.3,
+     "megapixels_per_s": 387.9,
+     "jpeg_mb_per_s": 102.2,
+     "cpu_cores_used": 2.0,
+     "per_worker": [
+      1600,
+      1600
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2022.2,
+      "calls": 50,
+      "first_start_ms": -2022.33
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 32.5,
+      "mem": 3,
+      "pwr": 48.4,
+      "rxpci": 2.2,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 31
+     },
+     "images_per_s_min": 1453.2,
+     "images_per_s_max": 1545.1,
+     "rounds": [
+      1545.1,
+      1453.2,
+      1543.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=1 (median of 3 rounds, 860-878)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.012,
+     "images": 1792,
+     "seconds": 2.053,
+     "images_per_s": 873.0,
+     "megapixels_per_s": 219.4,
+     "jpeg_mb_per_s": 57.8,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      1792
+     ],
+     "timeline": {
+      "stream_busy_pct": 32.5,
+      "gpu_ms": 1999.8,
+      "calls": 28,
+      "first_start_ms": -1999.96
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 17.7,
+      "mem": 2,
+      "pwr": 47.6,
+      "rxpci": 1.4,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 15
+     },
+     "images_per_s_min": 859.9,
+     "images_per_s_max": 878.0,
+     "rounds": [
+      859.9,
+      878.0,
+      873.0
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=2 (median of 3 rounds, 1,317-1,458)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.012,
+     "images": 2944,
+     "seconds": 2.051,
+     "images_per_s": 1435.4,
+     "megapixels_per_s": 360.8,
+     "jpeg_mb_per_s": 95.1,
+     "cpu_cores_used": 1.84,
+     "per_worker": [
+      1472,
+      1472
+     ],
+     "timeline": {
+      "stream_busy_pct": 72.6,
+      "gpu_ms": 1998.6,
+      "calls": 46,
+      "first_start_ms": -1998.76
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 28.6,
+      "mem": 2.9,
+      "pwr": 51.4,
+      "rxpci": 2.5,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 21
+     },
+     "images_per_s_min": 1316.7,
+     "images_per_s_max": 1457.8,
+     "rounds": [
+      1457.8,
+      1435.4,
+      1316.7
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=1 (median of 3 rounds, 1,020-1,075)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.014,
+     "images": 2112,
+     "seconds": 2.041,
+     "images_per_s": 1034.7,
+     "megapixels_per_s": 260.1,
+     "jpeg_mb_per_s": 68.5,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      2112
+     ],
+     "timeline": {
+      "stream_busy_pct": 98.8,
+      "gpu_ms": 2040.1,
+      "calls": 33,
+      "first_start_ms": -6.81
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 94.1,
+      "mem": 4.8,
+      "pwr": 53.7,
+      "rxpci": 0.1,
+      "txpci": 0.0,
+      "pclk": 1824.3,
+      "sm_min": 93
+     },
+     "images_per_s_min": 1019.6,
+     "images_per_s_max": 1074.8,
+     "rounds": [
+      1019.6,
+      1074.8,
+      1034.7
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=2 (median of 3 rounds, 1,073-1,102)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.014,
+     "images": 2240,
+     "seconds": 2.075,
+     "images_per_s": 1079.5,
+     "megapixels_per_s": 271.3,
+     "jpeg_mb_per_s": 71.5,
+     "cpu_cores_used": 1.6,
+     "per_worker": [
+      1024,
+      1216
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2073.8,
+      "calls": 35,
+      "first_start_ms": -13.11
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 97.0,
+      "mem": 4.0,
+      "pwr": 59.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 18,
+      "sm": 94.7,
+      "mem": 4.9,
+      "pwr": 57.4,
+      "rxpci": 0.1,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 92
+     },
+     "images_per_s_min": 1073.1,
+     "images_per_s_max": 1102.0,
+     "rounds": [
+      1102.0,
+      1073.1,
+      1079.5
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=32 (median of 3 rounds, 818-823)",
+     "kind": "torchvision",
+     "batch": 32,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.012,
+     "images": 1664,
+     "seconds": 2.033,
+     "images_per_s": 818.6,
+     "megapixels_per_s": 205.7,
+     "jpeg_mb_per_s": 54.2,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      1664
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 13.0,
+      "mem": 1.0,
+      "pwr": 46.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 13,
+      "mem": 1,
+      "pwr": 46.6,
+      "rxpci": 1.1,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 13
+     },
+     "images_per_s_min": 817.7,
+     "images_per_s_max": 823.3,
+     "rounds": [
+      818.6,
+      817.7,
+      823.3
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=64 (median of 3 rounds, 821-823)",
+     "kind": "torchvision",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 88,
+     "mean_abs_diff": 1.012,
+     "images": 1664,
+     "seconds": 2.024,
+     "images_per_s": 822.2,
+     "megapixels_per_s": 206.6,
+     "jpeg_mb_per_s": 54.5,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      1664
+     ],
+     "nvml": {
+      "samples": 16,
+      "sm": 13,
+      "mem": 1,
+      "pwr": 46.5,
+      "rxpci": 1.1,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 13
+     },
+     "images_per_s_min": 821.3,
+     "images_per_s_max": 823.1,
+     "rounds": [
+      821.3,
+      822.2,
+      823.1
+     ]
+    }
+   ]
+  },
+  "2mp_q90_420": {
+   "files": 64,
+   "megapixels": 2.01,
+   "bytes_per_pixel": 0.207,
+   "jpeg_bytes": 26668817,
+   "runs": [
+    {
+     "config": "exact-gpu-jpeg, GPU (Decoder.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 1.785,
+     "ms_mean": 1.937,
+     "ms_p90": 2.452,
+     "calls": 516,
+     "images_per_s": 516.3
+    },
+    {
+     "config": "exact-gpu-jpeg, default route (egj.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 1.818,
+     "ms_mean": 1.987,
+     "ms_p90": 2.499,
+     "calls": 503,
+     "images_per_s": 503.3,
+     "route": "gpu",
+     "reason": null,
+     "cpu_below": {
+      "pixels": 151900,
+      "source": "saved",
+      "settings_file": "<settings file>",
+      "crossing": 151900
+     }
+    },
+    {
+     "config": "libjpeg-turbo, 1 thread",
+     "kind": "latency",
+     "engine": "libjpeg-turbo",
+     "ms": 9.522,
+     "ms_mean": 9.386,
+     "ms_p90": 11.355,
+     "calls": 107,
+     "images_per_s": 106.5
+    },
+    {
+     "config": "nvJPEG nvjpegDecode DEFAULT",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "DEFAULT",
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "ms": 7.898,
+     "ms_mean": 7.549,
+     "ms_p90": 8.816,
+     "calls": 133,
+     "images_per_s": 132.5
+    },
+    {
+     "config": "nvJPEG nvjpegDecode HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "ms": 7.923,
+     "ms_mean": 7.556,
+     "ms_p90": 8.635,
+     "calls": 133,
+     "images_per_s": 132.3
+    },
+    {
+     "config": "nvJPEG nvjpegDecode GPU_HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "ms": 7.912,
+     "ms_mean": 7.57,
+     "ms_p90": 8.908,
+     "calls": 133,
+     "images_per_s": 132.1
+    },
+    {
+     "config": "torchvision decode_jpeg, one image",
+     "kind": "latency",
+     "engine": "torchvision",
+     "ms": 8.08,
+     "ms_mean": 7.753,
+     "ms_p90": 9.159,
+     "calls": 129,
+     "images_per_s": 129.0
+    },
+    {
+     "config": "exact-gpu-jpeg B=64 S=1 device (median of 3 rounds, 1,761-1,773)",
+     "images": 3584,
+     "seconds": 2.027,
+     "images_per_s": 1768.5,
+     "megapixels_per_s": 3561.3,
+     "jpeg_mb_per_s": 736.9,
+     "cpu_cores_used": 1.34,
+     "per_worker": [
+      3584
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2026.1,
+      "calls": 56,
+      "first_start_ms": 0.0
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 80.0,
+      "mem": 24.0,
+      "pwr": 96.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 80.6,
+      "mem": 24.7,
+      "pwr": 101.0,
+      "rxpci": 1.3,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 78
+     },
+     "kind": "ours",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "round": 1,
+     "images_per_s_min": 1760.7,
+     "images_per_s_max": 1772.7,
+     "rounds": [
+      1760.7,
+      1768.5,
+      1772.7
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto: all 64 in one call x 1 (suggested_in_flight) (median of 6 runs, 1,755-1,772)",
+     "images": 3584,
+     "seconds": 2.031,
+     "images_per_s": 1765.0,
+     "megapixels_per_s": 3554.3,
+     "jpeg_mb_per_s": 735.5,
+     "cpu_cores_used": 1.34,
+     "per_worker": [
+      3584
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2030.0,
+      "calls": 56,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 79.8,
+      "mem": 24.4,
+      "pwr": 103.0,
+      "rxpci": 1.2,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 77
+     },
+     "kind": "auto",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 1755.3,
+     "images_per_s_max": 1772.1,
+     "rounds": [
+      1765.0,
+      1772.1,
+      1761.7,
+      1761.8,
+      1766.3,
+      1755.3
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto, fixed rule (EGJ_TUNE=off): all 64 in one call x 1 (median of 3 runs, 1,762-1,768)",
+     "images": 3584,
+     "seconds": 2.028,
+     "images_per_s": 1767.3,
+     "megapixels_per_s": 3558.9,
+     "jpeg_mb_per_s": 736.4,
+     "cpu_cores_used": 1.32,
+     "per_worker": [
+      3584
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2027.3,
+      "calls": 56,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 80.3,
+      "mem": 24.5,
+      "pwr": 102.2,
+      "rxpci": 1.3,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 77
+     },
+     "kind": "auto_rule",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 1762.5,
+     "images_per_s_max": 1768.2,
+     "rounds": [
+      1767.3,
+      1768.2,
+      1762.5
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 1 threads (median of 3 rounds, 118-120)",
+     "images": 240,
+     "seconds": 2.001,
+     "images_per_s": 119.9,
+     "megapixels_per_s": 241.5,
+     "jpeg_mb_per_s": 50.0,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      240
+     ],
+     "nvml": {
+      "samples": 8,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 46.5,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1847,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 1,
+     "verified": "reference",
+     "images_per_s_min": 118.0,
+     "images_per_s_max": 120.0,
+     "rounds": [
+      119.9,
+      118.0,
+      120.0
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 8 threads (median of 3 rounds, 535-545)",
+     "images": 1077,
+     "seconds": 2.009,
+     "images_per_s": 536.1,
+     "megapixels_per_s": 1079.5,
+     "jpeg_mb_per_s": 223.4,
+     "cpu_cores_used": 7.12,
+     "per_worker": [
+      136,
+      135,
+      133,
+      138,
+      131,
+      133,
+      133,
+      138
+     ],
+     "nvml": {
+      "samples": 11,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 32.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1110.6,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 8,
+     "verified": "reference",
+     "images_per_s_min": 534.7,
+     "images_per_s_max": 545.4,
+     "rounds": [
+      536.1,
+      545.4,
+      534.7
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=1 (median of 3 rounds, 137-139)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.874,
+     "images": 320,
+     "seconds": 2.315,
+     "images_per_s": 138.2,
+     "megapixels_per_s": 278.3,
+     "jpeg_mb_per_s": 57.6,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      320
+     ],
+     "timeline": {
+      "stream_busy_pct": 37.5,
+      "gpu_ms": 2004.2,
+      "calls": 5,
+      "first_start_ms": -2004.35
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 4.0,
+      "txpci": 0.0,
+      "pclk": 1847.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 15.8,
+      "mem": 1.5,
+      "pwr": 48.9,
+      "rxpci": 2.4,
+      "txpci": 0.2,
+      "pclk": 1847,
+      "sm_min": 0
+     },
+     "images_per_s_min": 137.1,
+     "images_per_s_max": 138.9,
+     "rounds": [
+      138.9,
+      138.2,
+      137.1
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=2 (median of 3 rounds, 225-234)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.874,
+     "images": 512,
+     "seconds": 2.245,
+     "images_per_s": 228.1,
+     "megapixels_per_s": 459.3,
+     "jpeg_mb_per_s": 95.0,
+     "cpu_cores_used": 1.94,
+     "per_worker": [
+      256,
+      256
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 1906.0,
+      "calls": 8,
+      "first_start_ms": -1906.17
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 44.0,
+      "mem": 1.0,
+      "pwr": 85.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1847.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 18,
+      "sm": 41.1,
+      "mem": 3,
+      "pwr": 58.2,
+      "rxpci": 3.4,
+      "txpci": 0.3,
+      "pclk": 1847,
+      "sm_min": 0
+     },
+     "images_per_s_min": 224.7,
+     "images_per_s_max": 233.5,
+     "rounds": [
+      233.5,
+      228.1,
+      224.7
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=1 (median of 3 rounds, 136-139)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.874,
+     "images": 320,
+     "seconds": 2.31,
+     "images_per_s": 138.5,
+     "megapixels_per_s": 278.9,
+     "jpeg_mb_per_s": 57.7,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      320
+     ],
+     "timeline": {
+      "stream_busy_pct": 38.0,
+      "gpu_ms": 1996.4,
+      "calls": 5,
+      "first_start_ms": -1996.58
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 22.0,
+      "mem": 4.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1847.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 21,
+      "mem": 1.6,
+      "pwr": 51.5,
+      "rxpci": 2.4,
+      "txpci": 0.2,
+      "pclk": 1847,
+      "sm_min": 0
+     },
+     "images_per_s_min": 136.0,
+     "images_per_s_max": 138.9,
+     "rounds": [
+      136.0,
+      138.5,
+      138.9
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=2 (median of 3 rounds, 230-232)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.874,
+     "images": 512,
+     "seconds": 2.213,
+     "images_per_s": 231.3,
+     "megapixels_per_s": 465.8,
+     "jpeg_mb_per_s": 96.4,
+     "cpu_cores_used": 1.93,
+     "per_worker": [
+      256,
+      256
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 1882.4,
+      "calls": 8,
+      "first_start_ms": -1882.56
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 45.0,
+      "mem": 1.0,
+      "pwr": 46.0,
+      "dec": 0.0,
+      "rxpci": 4.0,
+      "txpci": 0.0,
+      "pclk": 1847.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 18,
+      "sm": 40.7,
+      "mem": 3.6,
+      "pwr": 49.6,
+      "rxpci": 2.6,
+      "txpci": 0.4,
+      "pclk": 1847,
+      "sm_min": 0
+     },
+     "images_per_s_min": 229.8,
+     "images_per_s_max": 232.0,
+     "rounds": [
+      231.3,
+      229.8,
+      232.0
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=1 (median of 3 rounds, 180-182)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.875,
+     "images": 384,
+     "seconds": 2.12,
+     "images_per_s": 181.1,
+     "megapixels_per_s": 364.7,
+     "jpeg_mb_per_s": 75.5,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      384
+     ],
+     "timeline": {
+      "stream_busy_pct": 97.3,
+      "gpu_ms": 2108.6,
+      "calls": 6,
+      "first_start_ms": -2.97
+     },
+     "nvml": {
+      "samples": 18,
+      "sm": 97.2,
+      "mem": 3.2,
+      "pwr": 56.8,
+      "rxpci": 0.2,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 77
+     },
+     "images_per_s_min": 179.5,
+     "images_per_s_max": 182.1,
+     "rounds": [
+      179.5,
+      182.1,
+      181.1
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=2 (median of 3 rounds, 181-184)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.875,
+     "images": 448,
+     "seconds": 2.468,
+     "images_per_s": 181.5,
+     "megapixels_per_s": 365.5,
+     "jpeg_mb_per_s": 75.6,
+     "cpu_cores_used": 1.88,
+     "per_worker": [
+      256,
+      192
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2441.4,
+      "calls": 7,
+      "first_start_ms": -2.98
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 100.0,
+      "mem": 4.0,
+      "pwr": 52.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1847.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 21,
+      "sm": 99.5,
+      "mem": 3.0,
+      "pwr": 59.3,
+      "rxpci": 0.2,
+      "txpci": 0.0,
+      "pclk": 1847,
+      "sm_min": 96
+     },
+     "images_per_s_min": 180.6,
+     "images_per_s_max": 184.4,
+     "rounds": [
+      184.4,
+      181.5,
+      180.6
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=32 (median of 3 rounds, 146-148)",
+     "kind": "torchvision",
+     "batch": 32,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.874,
+     "images": 320,
+     "seconds": 2.162,
+     "images_per_s": 148.0,
+     "megapixels_per_s": 298.0,
+     "jpeg_mb_per_s": 61.7,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      320
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 17.0,
+      "mem": 2.0,
+      "pwr": 46.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 18,
+      "sm": 16.9,
+      "mem": 2,
+      "pwr": 47.3,
+      "rxpci": 1.5,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 15
+     },
+     "images_per_s_min": 146.3,
+     "images_per_s_max": 148.4,
+     "rounds": [
+      148.4,
+      146.3,
+      148.0
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=64 (median of 3 rounds, 123-150)",
+     "kind": "torchvision",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 92,
+     "mean_abs_diff": 0.874,
+     "images": 320,
+     "seconds": 2.158,
+     "images_per_s": 148.3,
+     "megapixels_per_s": 298.6,
+     "jpeg_mb_per_s": 61.8,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      320
+     ],
+     "nvml": {
+      "samples": 18,
+      "sm": 17.1,
+      "mem": 2,
+      "pwr": 46.9,
+      "rxpci": 1.6,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 16
+     },
+     "images_per_s_min": 122.7,
+     "images_per_s_max": 149.8,
+     "rounds": [
+      149.8,
+      122.7,
+      148.3
+     ]
+    }
+   ]
+  },
+  "6mp_q90_420": {
+   "files": 64,
+   "megapixels": 6.0,
+   "bytes_per_pixel": 0.182,
+   "jpeg_bytes": 69725218,
+   "runs": [
+    {
+     "config": "exact-gpu-jpeg, GPU (Decoder.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 2.689,
+     "ms_mean": 3.107,
+     "ms_p90": 4.664,
+     "calls": 322,
+     "images_per_s": 321.9
+    },
+    {
+     "config": "exact-gpu-jpeg, default route (egj.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 2.711,
+     "ms_mean": 3.12,
+     "ms_p90": 4.663,
+     "calls": 321,
+     "images_per_s": 320.5,
+     "route": "gpu",
+     "reason": null,
+     "cpu_below": {
+      "pixels": 151900,
+      "source": "saved",
+      "settings_file": "<settings file>",
+      "crossing": 151900
+     }
+    },
+    {
+     "config": "libjpeg-turbo, 1 thread",
+     "kind": "latency",
+     "engine": "libjpeg-turbo",
+     "ms": 26.67,
+     "ms_mean": 25.662,
+     "ms_p90": 29.038,
+     "calls": 40,
+     "images_per_s": 39.0
+    },
+    {
+     "config": "nvJPEG nvjpegDecode DEFAULT",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "DEFAULT",
+     "identical_images": 0,
+     "max_abs_diff": 80,
+     "ms": 21.682,
+     "ms_mean": 20.289,
+     "ms_p90": 24.881,
+     "calls": 50,
+     "images_per_s": 49.3
+    },
+    {
+     "config": "nvJPEG nvjpegDecode HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 80,
+     "ms": 21.471,
+     "ms_mean": 19.87,
+     "ms_p90": 23.688,
+     "calls": 51,
+     "images_per_s": 50.3
+    },
+    {
+     "config": "nvJPEG nvjpegDecode GPU_HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 80,
+     "ms": 21.771,
+     "ms_mean": 21.478,
+     "ms_p90": 27.471,
+     "calls": 47,
+     "images_per_s": 46.6
+    },
+    {
+     "config": "torchvision decode_jpeg, one image",
+     "kind": "latency",
+     "engine": "torchvision",
+     "ms": 25.734,
+     "ms_mean": 24.247,
+     "ms_p90": 27.718,
+     "calls": 42,
+     "images_per_s": 41.2
+    },
+    {
+     "config": "exact-gpu-jpeg B=64 S=1 device (median of 3 rounds, 667-671)",
+     "images": 1344,
+     "seconds": 2.009,
+     "images_per_s": 668.9,
+     "megapixels_per_s": 4013.7,
+     "jpeg_mb_per_s": 728.8,
+     "cpu_cores_used": 1.38,
+     "per_worker": [
+      1344
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2008.6,
+      "calls": 21,
+      "first_start_ms": 0.0
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 89.0,
+      "mem": 27.0,
+      "pwr": 135.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 90.1,
+      "mem": 26.8,
+      "pwr": 104.6,
+      "rxpci": 1.3,
+      "txpci": 0.1,
+      "pclk": 1852.9,
+      "sm_min": 86
+     },
+     "kind": "ours",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "round": 2,
+     "images_per_s_min": 667.1,
+     "images_per_s_max": 670.9,
+     "rounds": [
+      670.9,
+      667.1,
+      668.9
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto: all 64 in one call x 1 (suggested_in_flight) (median of 6 runs, 666-673)",
+     "images": 1344,
+     "seconds": 2.003,
+     "images_per_s": 671.1,
+     "megapixels_per_s": 4026.5,
+     "jpeg_mb_per_s": 731.1,
+     "cpu_cores_used": 1.37,
+     "per_worker": [
+      1344
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2001.9,
+      "calls": 21,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 90.2,
+      "mem": 26.7,
+      "pwr": 107.6,
+      "rxpci": 1.3,
+      "txpci": 0.1,
+      "pclk": 1851.3,
+      "sm_min": 89
+     },
+     "kind": "auto",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 665.5,
+     "images_per_s_max": 672.6,
+     "rounds": [
+      665.5,
+      668.9,
+      670.0,
+      671.1,
+      671.8,
+      672.6
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto, fixed rule (EGJ_TUNE=off): all 64 in one call x 1 (median of 3 runs, 669-673)",
+     "images": 1344,
+     "seconds": 2.002,
+     "images_per_s": 671.2,
+     "megapixels_per_s": 4027.4,
+     "jpeg_mb_per_s": 731.3,
+     "cpu_cores_used": 1.33,
+     "per_worker": [
+      1344
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2001.7,
+      "calls": 21,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 90.5,
+      "mem": 26.9,
+      "pwr": 105.9,
+      "rxpci": 1.2,
+      "txpci": 0.1,
+      "pclk": 1852.9,
+      "sm_min": 89
+     },
+     "kind": "auto_rule",
+     "batch": 64,
+     "streams": 1,
+     "output": "device",
+     "verified": "64/64 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 669.3,
+     "images_per_s_max": 672.7,
+     "rounds": [
+      672.7,
+      671.2,
+      669.3
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 1 threads (median of 3 rounds, 42-42)",
+     "images": 85,
+     "seconds": 2.019,
+     "images_per_s": 42.1,
+     "megapixels_per_s": 252.6,
+     "jpeg_mb_per_s": 45.9,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      85
+     ],
+     "nvml": {
+      "samples": 10,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 45.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 1,
+     "verified": "reference",
+     "images_per_s_min": 41.7,
+     "images_per_s_max": 42.2,
+     "rounds": [
+      42.2,
+      42.1,
+      41.7
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 8 threads (median of 3 rounds, 186-190)",
+     "images": 387,
+     "seconds": 2.05,
+     "images_per_s": 188.8,
+     "megapixels_per_s": 1132.7,
+     "jpeg_mb_per_s": 205.7,
+     "cpu_cores_used": 7.27,
+     "per_worker": [
+      49,
+      47,
+      48,
+      50,
+      49,
+      47,
+      48,
+      49
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 13,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 45.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 8,
+     "verified": "reference",
+     "images_per_s_min": 186.3,
+     "images_per_s_max": 190.4,
+     "rounds": [
+      190.4,
+      188.8,
+      186.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=1 (median of 3 rounds, 49-50)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 128,
+     "seconds": 2.587,
+     "images_per_s": 49.5,
+     "megapixels_per_s": 296.9,
+     "jpeg_mb_per_s": 53.9,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      128
+     ],
+     "timeline": {
+      "stream_busy_pct": 51.6,
+      "gpu_ms": 1731.4,
+      "calls": 2,
+      "first_start_ms": -1731.62
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 28.0,
+      "mem": 5.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 20,
+      "sm": 20,
+      "mem": 1.1,
+      "pwr": 45.1,
+      "rxpci": 2.1,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 49.0,
+     "images_per_s_max": 49.8,
+     "rounds": [
+      49.8,
+      49.0,
+      49.5
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=64 S=2 (median of 3 rounds, 73-74)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 256,
+     "seconds": 3.494,
+     "images_per_s": 73.3,
+     "megapixels_per_s": 439.7,
+     "jpeg_mb_per_s": 79.8,
+     "cpu_cores_used": 1.78,
+     "per_worker": [
+      128,
+      128
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2583.0,
+      "calls": 4,
+      "first_start_ms": -2583.19
+     },
+     "dmon": {
+      "samples": 2,
+      "sm": 33.5,
+      "mem": 1.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 2.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 29,
+      "sm": 39.7,
+      "mem": 3.7,
+      "pwr": 39.3,
+      "rxpci": 2.8,
+      "txpci": 0.3,
+      "pclk": 1539.6,
+      "sm_min": 0
+     },
+     "images_per_s_min": 72.7,
+     "images_per_s_max": 73.9,
+     "rounds": [
+      72.7,
+      73.9,
+      73.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=1 (median of 3 rounds, 50-50)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 128,
+     "seconds": 2.551,
+     "images_per_s": 50.2,
+     "megapixels_per_s": 301.0,
+     "jpeg_mb_per_s": 54.7,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      128
+     ],
+     "timeline": {
+      "stream_busy_pct": 52.4,
+      "gpu_ms": 1714.8,
+      "calls": 2,
+      "first_start_ms": -1715.04
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 18,
+      "sm": 21.3,
+      "mem": 1.2,
+      "pwr": 47.8,
+      "rxpci": 2.5,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 49.8,
+     "images_per_s_max": 50.3,
+     "rounds": [
+      49.8,
+      50.2,
+      50.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=64 S=2 (median of 3 rounds, 70-74)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 256,
+     "seconds": 3.459,
+     "images_per_s": 74.0,
+     "megapixels_per_s": 444.1,
+     "jpeg_mb_per_s": 80.6,
+     "cpu_cores_used": 1.75,
+     "per_worker": [
+      128,
+      128
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2557.3,
+      "calls": 4,
+      "first_start_ms": -2557.57
+     },
+     "dmon": {
+      "samples": 2,
+      "sm": 70.0,
+      "mem": 8.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 2.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 25,
+      "sm": 46.9,
+      "mem": 3.5,
+      "pwr": 51.2,
+      "rxpci": 3.3,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 70.3,
+     "images_per_s_max": 74.2,
+     "rounds": [
+      74.0,
+      70.3,
+      74.2
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=1 (median of 3 rounds, 62-69)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 192,
+     "seconds": 2.809,
+     "images_per_s": 68.4,
+     "megapixels_per_s": 410.2,
+     "jpeg_mb_per_s": 74.5,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      192
+     ],
+     "timeline": {
+      "stream_busy_pct": 98.1,
+      "gpu_ms": 2783.6,
+      "calls": 3,
+      "first_start_ms": -2.95
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 100.0,
+      "mem": 1.0,
+      "pwr": 116.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 24,
+      "sm": 98.8,
+      "mem": 3.0,
+      "pwr": 54.3,
+      "rxpci": 0.1,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 92
+     },
+     "images_per_s_min": 61.6,
+     "images_per_s_max": 68.8,
+     "rounds": [
+      61.6,
+      68.8,
+      68.4
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=64 S=2 (median of 3 rounds, 64-69)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 64,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 256,
+     "seconds": 3.737,
+     "images_per_s": 68.5,
+     "megapixels_per_s": 411.0,
+     "jpeg_mb_per_s": 74.6,
+     "cpu_cores_used": 1.53,
+     "per_worker": [
+      128,
+      128
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 3701.1,
+      "calls": 4,
+      "first_start_ms": -3.03
+     },
+     "dmon": {
+      "samples": 2,
+      "sm": 100.0,
+      "mem": 2.0,
+      "pwr": 53.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 34,
+      "sm": 99.7,
+      "mem": 2.8,
+      "pwr": 58.0,
+      "rxpci": 0.1,
+      "txpci": 0.0,
+      "pclk": 1859.3,
+      "sm_min": 97
+     },
+     "images_per_s_min": 64.3,
+     "images_per_s_max": 68.6,
+     "rounds": [
+      68.5,
+      64.3,
+      68.6
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=32 (median of 3 rounds, 54-56)",
+     "kind": "torchvision",
+     "batch": 32,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 128,
+     "seconds": 2.277,
+     "images_per_s": 56.2,
+     "megapixels_per_s": 337.3,
+     "jpeg_mb_per_s": 61.2,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      128
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 18.0,
+      "mem": 2.0,
+      "pwr": 46.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 19,
+      "sm": 19.1,
+      "mem": 2.6,
+      "pwr": 48.2,
+      "rxpci": 1.9,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 18
+     },
+     "images_per_s_min": 54.2,
+     "images_per_s_max": 56.2,
+     "rounds": [
+      56.2,
+      56.2,
+      54.2
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=64 (median of 3 rounds, 55-56)",
+     "kind": "torchvision",
+     "batch": 64,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 85,
+     "mean_abs_diff": 0.833,
+     "images": 128,
+     "seconds": 2.309,
+     "images_per_s": 55.4,
+     "megapixels_per_s": 332.6,
+     "jpeg_mb_per_s": 60.4,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      128
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 19.0,
+      "mem": 3.0,
+      "pwr": 49.0,
+      "dec": 0.0,
+      "rxpci": 1.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 19,
+      "sm": 18.9,
+      "mem": 2.4,
+      "pwr": 47.1,
+      "rxpci": 1.7,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 17
+     },
+     "images_per_s_min": 55.0,
+     "images_per_s_max": 55.7,
+     "rounds": [
+      55.0,
+      55.4,
+      55.7
+     ]
+    }
+   ]
+  },
+  "24mp_q90_420": {
+   "files": 12,
+   "megapixels": 24.0,
+   "bytes_per_pixel": 0.147,
+   "jpeg_bytes": 42306057,
+   "runs": [
+    {
+     "config": "exact-gpu-jpeg, GPU (Decoder.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 6.591,
+     "ms_mean": 8.951,
+     "ms_p90": 15.817,
+     "calls": 113,
+     "images_per_s": 111.7
+    },
+    {
+     "config": "exact-gpu-jpeg, default route (egj.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 6.59,
+     "ms_mean": 8.742,
+     "ms_p90": 15.675,
+     "calls": 115,
+     "images_per_s": 114.4,
+     "route": "gpu",
+     "reason": null,
+     "cpu_below": {
+      "pixels": 151900,
+      "source": "saved",
+      "settings_file": "<settings file>",
+      "crossing": 151900
+     }
+    },
+    {
+     "config": "libjpeg-turbo, 1 thread",
+     "kind": "latency",
+     "engine": "libjpeg-turbo",
+     "ms": 96.885,
+     "ms_mean": 90.952,
+     "ms_p90": 105.88,
+     "calls": 11,
+     "images_per_s": 11.0
+    },
+    {
+     "config": "nvJPEG nvjpegDecode DEFAULT",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "DEFAULT",
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "ms": 77.146,
+     "ms_mean": 68.375,
+     "ms_p90": 84.536,
+     "calls": 15,
+     "images_per_s": 14.6
+    },
+    {
+     "config": "nvJPEG nvjpegDecode HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "ms": 77.904,
+     "ms_mean": 68.166,
+     "ms_p90": 80.061,
+     "calls": 15,
+     "images_per_s": 14.7
+    },
+    {
+     "config": "nvJPEG nvjpegDecode GPU_HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "ms": 78.148,
+     "ms_mean": 69.329,
+     "ms_p90": 82.022,
+     "calls": 15,
+     "images_per_s": 14.4
+    },
+    {
+     "config": "torchvision decode_jpeg, one image",
+     "kind": "latency",
+     "engine": "torchvision",
+     "ms": 77.756,
+     "ms_mean": 68.628,
+     "ms_p90": 80.001,
+     "calls": 15,
+     "images_per_s": 14.6
+    },
+    {
+     "config": "exact-gpu-jpeg B=12 S=1 device (median of 3 rounds, 173-174)",
+     "images": 348,
+     "seconds": 2.008,
+     "images_per_s": 173.3,
+     "megapixels_per_s": 4160.0,
+     "jpeg_mb_per_s": 611.1,
+     "cpu_cores_used": 1.23,
+     "per_worker": [
+      348
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2007.3,
+      "calls": 29,
+      "first_start_ms": 0.01
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 88.6,
+      "mem": 26.2,
+      "pwr": 104.4,
+      "rxpci": 0.7,
+      "txpci": 0.1,
+      "pclk": 1839.5,
+      "sm_min": 85
+     },
+     "kind": "ours",
+     "batch": 12,
+     "streams": 1,
+     "output": "device",
+     "verified": "12/12 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "round": 2,
+     "images_per_s_min": 173.3,
+     "images_per_s_max": 173.8,
+     "rounds": [
+      173.3,
+      173.8,
+      173.3
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto: all 12 in one call x 1 (suggested_in_flight) (median of 6 runs, 173-174)",
+     "images": 348,
+     "seconds": 2.007,
+     "images_per_s": 173.4,
+     "megapixels_per_s": 4161.9,
+     "jpeg_mb_per_s": 611.4,
+     "cpu_cores_used": 1.3,
+     "per_worker": [
+      348
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2006.3,
+      "calls": 29,
+      "first_start_ms": 0.0
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 86.0,
+      "mem": 27.0,
+      "pwr": 83.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 87.8,
+      "mem": 26.2,
+      "pwr": 98.0,
+      "rxpci": 0.9,
+      "txpci": 0.1,
+      "pclk": 1836.3,
+      "sm_min": 85
+     },
+     "kind": "auto",
+     "batch": 12,
+     "streams": 1,
+     "output": "device",
+     "verified": "12/12 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 172.6,
+     "images_per_s_max": 173.6,
+     "rounds": [
+      173.6,
+      173.4,
+      173.2,
+      173.3,
+      173.4,
+      172.6
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto, fixed rule (EGJ_TUNE=off): all 12 in one call x 1 (median of 3 runs, 173-174)",
+     "images": 348,
+     "seconds": 2.0,
+     "images_per_s": 174.0,
+     "megapixels_per_s": 4175.6,
+     "jpeg_mb_per_s": 613.4,
+     "cpu_cores_used": 1.26,
+     "per_worker": [
+      348
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 1999.7,
+      "calls": 29,
+      "first_start_ms": 0.0
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 91.0,
+      "mem": 27.0,
+      "pwr": 102.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 88.1,
+      "mem": 26.4,
+      "pwr": 97.5,
+      "rxpci": 1.2,
+      "txpci": 0.1,
+      "pclk": 1842.6,
+      "sm_min": 83
+     },
+     "kind": "auto_rule",
+     "batch": 12,
+     "streams": 1,
+     "output": "device",
+     "verified": "12/12 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 173.1,
+     "images_per_s_max": 174.1,
+     "rounds": [
+      174.0,
+      174.1,
+      173.1
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 1 threads (median of 3 rounds, 11-12)",
+     "images": 23,
+     "seconds": 2.026,
+     "images_per_s": 11.4,
+     "megapixels_per_s": 272.5,
+     "jpeg_mb_per_s": 40.0,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      23
+     ],
+     "nvml": {
+      "samples": 11,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 44.6,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 1,
+     "verified": "reference",
+     "images_per_s_min": 11.4,
+     "images_per_s_max": 11.6,
+     "rounds": [
+      11.6,
+      11.4,
+      11.4
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 8 threads (median of 3 rounds, 50-51)",
+     "images": 105,
+     "seconds": 2.088,
+     "images_per_s": 50.3,
+     "megapixels_per_s": 1207.0,
+     "jpeg_mb_per_s": 177.3,
+     "cpu_cores_used": 7.18,
+     "per_worker": [
+      13,
+      13,
+      13,
+      14,
+      13,
+      13,
+      13,
+      13
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 10,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 44.9,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 8,
+     "verified": "reference",
+     "images_per_s_min": 50.0,
+     "images_per_s_max": 51.3,
+     "rounds": [
+      50.0,
+      50.3,
+      51.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=12 S=1 (median of 3 rounds, 14-14)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 12,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 36,
+     "seconds": 2.616,
+     "images_per_s": 13.8,
+     "megapixels_per_s": 330.3,
+     "jpeg_mb_per_s": 48.5,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      36
+     ],
+     "timeline": {
+      "stream_busy_pct": 49.0,
+      "gpu_ms": 2089.1,
+      "calls": 3,
+      "first_start_ms": -2089.27
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 66.0,
+      "mem": 2.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 4.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 20,
+      "sm": 26.5,
+      "mem": 2.0,
+      "pwr": 48.6,
+      "rxpci": 2.2,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 13.7,
+     "images_per_s_max": 13.8,
+     "rounds": [
+      13.8,
+      13.7,
+      13.8
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=12 S=2 (median of 3 rounds, 19-19)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 12,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 48,
+     "seconds": 2.489,
+     "images_per_s": 19.3,
+     "megapixels_per_s": 462.9,
+     "jpeg_mb_per_s": 68.0,
+     "cpu_cores_used": 1.66,
+     "per_worker": [
+      24,
+      24
+     ],
+     "timeline": {
+      "stream_busy_pct": 73.7,
+      "gpu_ms": 1921.4,
+      "calls": 4,
+      "first_start_ms": -1921.68
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 19,
+      "sm": 41.6,
+      "mem": 3.1,
+      "pwr": 47.7,
+      "rxpci": 3.2,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 19.3,
+     "images_per_s_max": 19.4,
+     "rounds": [
+      19.3,
+      19.4,
+      19.3
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=12 S=1 (median of 3 rounds, 13-14)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 12,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 36,
+     "seconds": 2.672,
+     "images_per_s": 13.5,
+     "megapixels_per_s": 323.3,
+     "jpeg_mb_per_s": 47.5,
+     "cpu_cores_used": 1.0,
+     "per_worker": [
+      36
+     ],
+     "timeline": {
+      "stream_busy_pct": 48.7,
+      "gpu_ms": 2148.5,
+      "calls": 3,
+      "first_start_ms": -2148.69
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 25.0,
+      "mem": 1.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 4.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 20,
+      "sm": 23.8,
+      "mem": 1.7,
+      "pwr": 49.9,
+      "rxpci": 2.4,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 13.4,
+     "images_per_s_max": 13.8,
+     "rounds": [
+      13.8,
+      13.5,
+      13.4
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=12 S=2 (median of 3 rounds, 19-20)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 12,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 48,
+     "seconds": 2.457,
+     "images_per_s": 19.5,
+     "megapixels_per_s": 468.8,
+     "jpeg_mb_per_s": 68.9,
+     "cpu_cores_used": 1.65,
+     "per_worker": [
+      24,
+      24
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 1885.7,
+      "calls": 4,
+      "first_start_ms": -1885.94
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 66.0,
+      "mem": 2.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 4.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 19,
+      "sm": 40.3,
+      "mem": 2.3,
+      "pwr": 50.9,
+      "rxpci": 3.2,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 19.4,
+     "images_per_s_max": 20.2,
+     "rounds": [
+      19.5,
+      20.2,
+      19.4
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=12 S=1 (median of 3 rounds, 14-14)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 12,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 36,
+     "seconds": 2.665,
+     "images_per_s": 13.5,
+     "megapixels_per_s": 324.2,
+     "jpeg_mb_per_s": 47.6,
+     "cpu_cores_used": 1.04,
+     "per_worker": [
+      36
+     ],
+     "timeline": {
+      "stream_busy_pct": 49.9,
+      "gpu_ms": 2119.0,
+      "calls": 3,
+      "first_start_ms": -2119.34
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 20,
+      "sm": 26.5,
+      "mem": 1.7,
+      "pwr": 49.6,
+      "rxpci": 2.7,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 13.5,
+     "images_per_s_max": 13.7,
+     "rounds": [
+      13.7,
+      13.5,
+      13.5
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=12 S=2 (median of 3 rounds, 17-21)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 12,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 60,
+     "seconds": 2.97,
+     "images_per_s": 20.2,
+     "megapixels_per_s": 484.9,
+     "jpeg_mb_per_s": 71.2,
+     "cpu_cores_used": 1.74,
+     "per_worker": [
+      36,
+      24
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2396.3,
+      "calls": 5,
+      "first_start_ms": -2396.5
+     },
+     "dmon": {
+      "samples": 2,
+      "sm": 24.0,
+      "mem": 1.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 4.5,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 24,
+      "sm": 42.2,
+      "mem": 3.6,
+      "pwr": 50.0,
+      "rxpci": 3.2,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 16.7,
+     "images_per_s_max": 20.8,
+     "rounds": [
+      16.7,
+      20.8,
+      20.2
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=12 (median of 3 rounds, 16-16)",
+     "kind": "torchvision",
+     "batch": 12,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 69,
+     "mean_abs_diff": 0.778,
+     "images": 36,
+     "seconds": 2.255,
+     "images_per_s": 16.0,
+     "megapixels_per_s": 383.1,
+     "jpeg_mb_per_s": 56.3,
+     "cpu_cores_used": 1.0,
+     "per_worker": [
+      36
+     ],
+     "nvml": {
+      "samples": 18,
+      "sm": 21.8,
+      "mem": 2.8,
+      "pwr": 49.5,
+      "rxpci": 1.7,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 11
+     },
+     "images_per_s_min": 15.9,
+     "images_per_s_max": 16.0,
+     "rounds": [
+      16.0,
+      16.0,
+      15.9
+     ]
+    }
+   ]
+  },
+  "public_q95_420": {
+   "files": 17,
+   "megapixels": 6.29,
+   "bytes_per_pixel": 0.328,
+   "jpeg_bytes": 52604523,
+   "runs": [
+    {
+     "config": "exact-gpu-jpeg, GPU (Decoder.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 9.36,
+     "ms_mean": 7.693,
+     "ms_p90": 12.146,
+     "calls": 131,
+     "images_per_s": 130.0
+    },
+    {
+     "config": "exact-gpu-jpeg, default route (egj.decode)",
+     "kind": "latency",
+     "engine": "exact-gpu-jpeg",
+     "ms": 9.392,
+     "ms_mean": 7.696,
+     "ms_p90": 12.085,
+     "calls": 131,
+     "images_per_s": 129.9,
+     "route": "gpu",
+     "reason": null,
+     "cpu_below": {
+      "pixels": 151900,
+      "source": "saved",
+      "settings_file": "<settings file>",
+      "crossing": 151900
+     }
+    },
+    {
+     "config": "libjpeg-turbo, 1 thread",
+     "kind": "latency",
+     "engine": "libjpeg-turbo",
+     "ms": 110.015,
+     "ms_mean": 111.507,
+     "ms_p90": 202.634,
+     "calls": 10,
+     "images_per_s": 9.0
+    },
+    {
+     "config": "nvJPEG nvjpegDecode DEFAULT",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "DEFAULT",
+     "identical_images": 0,
+     "max_abs_diff": 84,
+     "ms": 135.289,
+     "ms_mean": 101.893,
+     "ms_p90": 176.881,
+     "calls": 11,
+     "images_per_s": 9.8
+    },
+    {
+     "config": "nvJPEG nvjpegDecode HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 84,
+     "ms": 135.291,
+     "ms_mean": 102.024,
+     "ms_p90": 179.546,
+     "calls": 11,
+     "images_per_s": 9.8
+    },
+    {
+     "config": "nvJPEG nvjpegDecode GPU_HYBRID",
+     "kind": "latency",
+     "engine": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "identical_images": 0,
+     "max_abs_diff": 84,
+     "ms": 104.875,
+     "ms_mean": 111.953,
+     "ms_p90": 203.365,
+     "calls": 10,
+     "images_per_s": 8.9
+    },
+    {
+     "config": "torchvision decode_jpeg, one image",
+     "kind": "latency",
+     "engine": "torchvision",
+     "ms": 135.525,
+     "ms_mean": 103.081,
+     "ms_p90": 183.236,
+     "calls": 11,
+     "images_per_s": 9.7
+    },
+    {
+     "config": "exact-gpu-jpeg B=17 S=1 device (median of 3 rounds, 317-321)",
+     "images": 646,
+     "seconds": 2.022,
+     "images_per_s": 319.5,
+     "megapixels_per_s": 3015.5,
+     "jpeg_mb_per_s": 988.7,
+     "cpu_cores_used": 1.34,
+     "per_worker": [
+      646
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2021.3,
+      "calls": 38,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 80.6,
+      "mem": 24.4,
+      "pwr": 95.0,
+      "rxpci": 2.2,
+      "txpci": 0.1,
+      "pclk": 1857.6,
+      "sm_min": 77
+     },
+     "kind": "ours",
+     "batch": 17,
+     "streams": 1,
+     "output": "device",
+     "verified": "17/17 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "round": 1,
+     "images_per_s_min": 316.8,
+     "images_per_s_max": 321.0,
+     "rounds": [
+      316.8,
+      319.5,
+      321.0
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto: all 17 in one call x 1 (suggested_in_flight) (median of 6 runs, 318-321)",
+     "images": 646,
+     "seconds": 2.029,
+     "images_per_s": 318.5,
+     "megapixels_per_s": 3005.5,
+     "jpeg_mb_per_s": 985.4,
+     "cpu_cores_used": 1.32,
+     "per_worker": [
+      646
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2027.9,
+      "calls": 38,
+      "first_start_ms": 0.0
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 81.0,
+      "mem": 25.0,
+      "pwr": 88.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1847.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 80.6,
+      "mem": 24.2,
+      "pwr": 97.0,
+      "rxpci": 1.9,
+      "txpci": 0.2,
+      "pclk": 1856.8,
+      "sm_min": 77
+     },
+     "kind": "auto",
+     "batch": 17,
+     "streams": 1,
+     "output": "device",
+     "verified": "17/17 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 318.1,
+     "images_per_s_max": 321.1,
+     "rounds": [
+      318.5,
+      318.6,
+      318.1,
+      318.5,
+      321.1,
+      318.1
+     ]
+    },
+    {
+     "config": "exact-gpu-jpeg auto, fixed rule (EGJ_TUNE=off): all 17 in one call x 1 (median of 3 runs, 317-319)",
+     "images": 646,
+     "seconds": 2.028,
+     "images_per_s": 318.5,
+     "megapixels_per_s": 3005.7,
+     "jpeg_mb_per_s": 985.5,
+     "cpu_cores_used": 1.35,
+     "per_worker": [
+      646
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2027.9,
+      "calls": 38,
+      "first_start_ms": 0.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 80.4,
+      "mem": 24.3,
+      "pwr": 101.4,
+      "rxpci": 1.9,
+      "txpci": 0.2,
+      "pclk": 1857.6,
+      "sm_min": 77
+     },
+     "kind": "auto_rule",
+     "batch": 17,
+     "streams": 1,
+     "output": "device",
+     "verified": "17/17 identical",
+     "chunk_bits": [
+      8192
+     ],
+     "one_by_one": {},
+     "images_per_s_min": 316.7,
+     "images_per_s_max": 319.4,
+     "rounds": [
+      318.5,
+      316.7,
+      319.4
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 1 threads (median of 3 rounds, 18-18)",
+     "images": 38,
+     "seconds": 2.063,
+     "images_per_s": 18.4,
+     "megapixels_per_s": 173.8,
+     "jpeg_mb_per_s": 57.0,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      38
+     ],
+     "nvml": {
+      "samples": 12,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 45.4,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 1,
+     "verified": "reference",
+     "images_per_s_min": 18.3,
+     "images_per_s_max": 18.5,
+     "rounds": [
+      18.3,
+      18.4,
+      18.5
+     ]
+    },
+    {
+     "config": "libjpeg-turbo 8 threads (median of 3 rounds, 92-94)",
+     "images": 208,
+     "seconds": 2.232,
+     "images_per_s": 93.2,
+     "megapixels_per_s": 879.7,
+     "jpeg_mb_per_s": 288.4,
+     "cpu_cores_used": 7.06,
+     "per_worker": [
+      22,
+      32,
+      27,
+      22,
+      28,
+      32,
+      19,
+      26
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 12,
+      "sm": 0,
+      "mem": 0,
+      "pwr": 44.8,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "kind": "cpu",
+     "threads": 8,
+     "verified": "reference",
+     "images_per_s_min": 92.5,
+     "images_per_s_max": 94.0,
+     "rounds": [
+      94.0,
+      92.5,
+      93.2
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=17 S=1 (median of 3 rounds, 22-22)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 17,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 51,
+     "seconds": 2.314,
+     "images_per_s": 22.0,
+     "megapixels_per_s": 208.0,
+     "jpeg_mb_per_s": 68.2,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      51
+     ],
+     "timeline": {
+      "stream_busy_pct": 36.4,
+      "gpu_ms": 1735.3,
+      "calls": 3,
+      "first_start_ms": -1735.59
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 0.0,
+      "mem": 0.0,
+      "pwr": 37.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1657.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 23.1,
+      "mem": 2.1,
+      "pwr": 36.0,
+      "rxpci": 1.6,
+      "txpci": 0.1,
+      "pclk": 1462.1,
+      "sm_min": 0
+     },
+     "images_per_s_min": 21.9,
+     "images_per_s_max": 22.2,
+     "rounds": [
+      22.2,
+      21.9,
+      22.0
+     ]
+    },
+    {
+     "config": "nvJPEG batched DEFAULT B=17 S=2 (median of 3 rounds, 35-36)",
+     "kind": "nvjpeg",
+     "backend": "DEFAULT",
+     "batch": 17,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 102,
+     "seconds": 2.877,
+     "images_per_s": 35.4,
+     "megapixels_per_s": 334.6,
+     "jpeg_mb_per_s": 109.7,
+     "cpu_cores_used": 1.79,
+     "per_worker": [
+      51,
+      51
+     ],
+     "timeline": {
+      "stream_busy_pct": 75.2,
+      "gpu_ms": 2255.6,
+      "calls": 6,
+      "first_start_ms": -2255.82
+     },
+     "dmon": {
+      "samples": 2,
+      "sm": 27.0,
+      "mem": 1.0,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 4.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 23,
+      "sm": 26.0,
+      "mem": 2.3,
+      "pwr": 48.1,
+      "rxpci": 2.3,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 35.2,
+     "images_per_s_max": 35.5,
+     "rounds": [
+      35.2,
+      35.5,
+      35.4
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=17 S=1 (median of 3 rounds, 22-23)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 17,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 51,
+     "seconds": 2.262,
+     "images_per_s": 22.5,
+     "megapixels_per_s": 212.8,
+     "jpeg_mb_per_s": 69.8,
+     "cpu_cores_used": 1.02,
+     "per_worker": [
+      51
+     ],
+     "timeline": {
+      "stream_busy_pct": 33.9,
+      "gpu_ms": 1710.8,
+      "calls": 3,
+      "first_start_ms": -1711.0
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 13.2,
+      "mem": 1.1,
+      "pwr": 48.0,
+      "rxpci": 1.7,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 22.5,
+     "images_per_s_max": 22.6,
+     "rounds": [
+      22.5,
+      22.5,
+      22.6
+     ]
+    },
+    {
+     "config": "nvJPEG batched HYBRID B=17 S=2 (median of 3 rounds, 36-37)",
+     "kind": "nvjpeg",
+     "backend": "HYBRID",
+     "batch": 17,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 102,
+     "seconds": 2.836,
+     "images_per_s": 36.0,
+     "megapixels_per_s": 339.4,
+     "jpeg_mb_per_s": 111.3,
+     "cpu_cores_used": 1.77,
+     "per_worker": [
+      51,
+      51
+     ],
+     "timeline": {
+      "stream_busy_pct": 75.0,
+      "gpu_ms": 2223.6,
+      "calls": 6,
+      "first_start_ms": -2223.95
+     },
+     "dmon": {
+      "samples": 2,
+      "sm": 6.5,
+      "mem": 0.5,
+      "pwr": 45.0,
+      "dec": 0.0,
+      "rxpci": 2.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 19,
+      "sm": 26.5,
+      "mem": 1.6,
+      "pwr": 51.3,
+      "rxpci": 3.1,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 35.5,
+     "images_per_s_max": 37.2,
+     "rounds": [
+      36.0,
+      37.2,
+      35.5
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=17 S=1 (median of 3 rounds, 23-23)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 17,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 51,
+     "seconds": 2.237,
+     "images_per_s": 22.8,
+     "megapixels_per_s": 215.1,
+     "jpeg_mb_per_s": 70.5,
+     "cpu_cores_used": 1.03,
+     "per_worker": [
+      51
+     ],
+     "timeline": {
+      "stream_busy_pct": 33.9,
+      "gpu_ms": 1692.6,
+      "calls": 3,
+      "first_start_ms": -1692.81
+     },
+     "nvml": {
+      "samples": 16,
+      "sm": 13.4,
+      "mem": 1.2,
+      "pwr": 46.3,
+      "rxpci": 1.6,
+      "txpci": 0.1,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 22.6,
+     "images_per_s_max": 22.8,
+     "rounds": [
+      22.8,
+      22.6,
+      22.8
+     ]
+    },
+    {
+     "config": "nvJPEG batched GPU_HYBRID B=17 S=2 (median of 3 rounds, 35-37)",
+     "kind": "nvjpeg",
+     "backend": "GPU_HYBRID",
+     "batch": 17,
+     "streams": 2,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 102,
+     "seconds": 2.866,
+     "images_per_s": 35.6,
+     "megapixels_per_s": 335.9,
+     "jpeg_mb_per_s": 110.1,
+     "cpu_cores_used": 1.76,
+     "per_worker": [
+      51,
+      51
+     ],
+     "timeline": {
+      "stream_busy_pct": 100.0,
+      "gpu_ms": 2281.6,
+      "calls": 6,
+      "first_start_ms": -2281.8
+     },
+     "dmon": {
+      "samples": 1,
+      "sm": 76.0,
+      "mem": 10.0,
+      "pwr": 44.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 21,
+      "sm": 26.6,
+      "mem": 1.9,
+      "pwr": 48.6,
+      "rxpci": 2.3,
+      "txpci": 0.3,
+      "pclk": 1860,
+      "sm_min": 0
+     },
+     "images_per_s_min": 35.3,
+     "images_per_s_max": 36.7,
+     "rounds": [
+      36.7,
+      35.3,
+      35.6
+     ]
+    },
+    {
+     "config": "torchvision decode_jpeg batched B=17 (median of 3 rounds, 24-24)",
+     "kind": "torchvision",
+     "batch": 17,
+     "streams": 1,
+     "identical_images": 0,
+     "max_abs_diff": 110,
+     "mean_abs_diff": 1.038,
+     "images": 51,
+     "seconds": 2.122,
+     "images_per_s": 24.0,
+     "megapixels_per_s": 226.8,
+     "jpeg_mb_per_s": 74.4,
+     "cpu_cores_used": 1.01,
+     "per_worker": [
+      51
+     ],
+     "dmon": {
+      "samples": 1,
+      "sm": 13.0,
+      "mem": 2.0,
+      "pwr": 47.0,
+      "dec": 0.0,
+      "rxpci": 0.0,
+      "txpci": 0.0,
+      "pclk": 1860.0,
+      "mclk": 3802.0
+     },
+     "nvml": {
+      "samples": 17,
+      "sm": 13.1,
+      "mem": 2.1,
+      "pwr": 47.7,
+      "rxpci": 1.0,
+      "txpci": 0.2,
+      "pclk": 1860,
+      "sm_min": 2
+     },
+     "images_per_s_min": 23.9,
+     "images_per_s_max": 24.3,
+     "rounds": [
+      23.9,
+      24.3,
+      24.0
+     ]
+    }
+   ]
+  }
+ },
+ "nvjpeg": {
+  "version": "12.3.3",
+  "library": "nvjpeg64_12.dll",
+  "backends_accepted": [
+   "DEFAULT",
+   "HYBRID",
+   "GPU_HYBRID"
+  ],
+  "backends_refused": {
+   "HARDWARE": 7
+  }
+ },
+ "dmon_lines": 1038,
+ "nvml_samples": 9942
+}

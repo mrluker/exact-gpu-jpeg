@@ -183,7 +183,7 @@ class _NoMemory(Exception):
 def _memory(reason):
     """A decline for lack of GPU memory, or of page-locked host memory for the file: not a fault of the kernels."""
     return reason is not None and (reason == "out of GPU memory" or "of GPU memory, more than allowed" in reason
-                                   or reason.startswith("could not page-lock"))
+                                   or "held by other decodes" in reason or reason.startswith("could not page-lock"))
 
 
 def _run(dev, part):

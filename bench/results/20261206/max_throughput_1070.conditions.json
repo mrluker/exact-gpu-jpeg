@@ -1,0 +1,46 @@
+{
+ "what": "the release gates, then bench/max_throughput.py --sweep --rounds 3 (GTX 1070, exclusive; wall_s is the whole job)",
+ "mode": "exclusive",
+ "gpu_mb": null,
+ "start": "2026-12-06 02:34:52",
+ "wall_s": 1467.7184346001595,
+ "returncode": 0,
+ "running_alongside": [],
+ "gpu_after": {
+  "gpu_util": 0.0,
+  "gpu_mem_mib": 466.0,
+  "gpu_temp_c": 62.0,
+  "gpu_sm_mhz": 1860.0
+ },
+ "max_min": 90.0,
+ "idle_before": {
+  "gpu_util_max": 0.0,
+  "cpu_load_max": 4.9,
+  "cpu_loads": [
+   2.2,
+   3.2,
+   2.9,
+   1.8,
+   3.1,
+   1.0,
+   2.1,
+   4.9
+  ],
+  "gpu_utils": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ok": true,
+  "rule": "8 one-second samples: GPU <= 10% in all, CPU <= 25% in at least 6 and never above 50%",
+  "gpu_mem_mib": 440.0,
+  "gpu_temp_c": 53.0,
+  "gpu_sm_mhz": 139.0
+ },
+ "otherwise_idle": true
+}

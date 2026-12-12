@@ -18,10 +18,12 @@ Short pages, one task each, with the code to do it.
 | [When something is wrong](troubleshooting.md) | Symptom, cause and fix, each with the command that shows it; `egj.timing()` to see where a call's time goes. |
 | [Who it is for](use-cases.md) | Photo editors, culling a shoot, re-export jobs, image servers, training loops, and who it is not for. |
 | [How it works, limits, what is not done](how-it-works.md) | The design in short, safety with bad input, limitations, what is not done yet, prior work and credit. |
+| [Big and cloud GPUs](big-gpus.md) | The tuner, one memory budget for several decoders, small images and the host, CPU counts and NUMA on rented machines, how to measure honestly. |
 | [Every name, option and variable](reference.md) | Module functions, `Decoder`, `Encoder`, every option and environment variable, the scripts. |
 | [Parallel Huffman decoding by self-synchronisation](huffman-sync.md) | The Huffman design in depth. |
 | [White paper](white-paper.md) | The method, the evidence of exactness, every measurement and the limitations, in one document. |
 
-All numbers in these pages are from one PC: an NVIDIA GTX 1070 and an Intel i7-6700, on Windows 10.
+All numbers in these pages are from one PC, an NVIDIA GTX 1070 and an Intel i7-6700 on Windows 10, unless they say
+otherwise ([Big and cloud GPUs](big-gpus.md) has single runs on two rented cards).
 
 **Next:** [Install, decode, encode](getting-started.md)

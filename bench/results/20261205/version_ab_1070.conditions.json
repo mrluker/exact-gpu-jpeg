@@ -1,0 +1,46 @@
+{
+ "what": "0.1.0 against 0.2.0 on the same files (GTX 1070, exclusive)",
+ "mode": "exclusive",
+ "gpu_mb": null,
+ "start": "2026-12-05 23:18:56",
+ "wall_s": 86.86568569997326,
+ "returncode": 0,
+ "running_alongside": [],
+ "gpu_after": {
+  "gpu_util": 1.0,
+  "gpu_mem_mib": 571.0,
+  "gpu_temp_c": 74.0,
+  "gpu_sm_mhz": 1847.0
+ },
+ "max_min": 18.0,
+ "idle_before": {
+  "gpu_util_max": 0.0,
+  "cpu_load_max": 6.0,
+  "cpu_loads": [
+   4.7,
+   3.0,
+   4.3,
+   3.9,
+   4.4,
+   4.3,
+   2.7,
+   6.0
+  ],
+  "gpu_utils": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ok": true,
+  "rule": "8 one-second samples: GPU <= 10% in all, CPU <= 25% in at least 6 and never above 50%",
+  "gpu_mem_mib": 574.0,
+  "gpu_temp_c": 60.0,
+  "gpu_sm_mhz": 1873.0
+ },
+ "otherwise_idle": true
+}

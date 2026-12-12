@@ -92,14 +92,16 @@ libjpeg-turbo (in that run on the GPU, since the measured limit was 166,294 pixe
 CPU's time plus the upload). Batches are where small images win ([batches](batches.md)).
 <!-- numbers: bench/results/20261118/reproduce.json (decode, mp 0.25: gpu_ms, cpu_ms, route; GTX 1070 + i7-6700, Windows 10) -->
 
-## Not measured: cards with a hardware JPEG engine
+## Cards with a hardware JPEG engine
 
 ```bash
 python bench/reproduce.py                       # the benchmark tables on your GPU, from generated images
 ```
 
-Every number is from one GTX 1070, which has no hardware JPEG engine. On cards with one (A100 class) nvJPEG may
-well be faster: not measured. Run the script there to see; results from other cards are welcome.
+Every number on this page is from one GTX 1070, which has no hardware JPEG engine. On an A100, which has one, a
+development build before 0.2.0 was ahead of it in batches from 1 MP up and behind below that, in one run
+([the rows](../README.md#an-a100-and-an-rtx-5090-single-runs-of-development-builds)). Run the script on
+your card to see; results from other cards are welcome.
 
 ## Related
 

@@ -97,7 +97,7 @@ def test_measured_saved_and_used(unpinned, monkeypatch, cpu, gpu, want):
     assert R._state[DEV] == dict(pixels=want, source="measured")
     d = json.loads(unpinned.read_text())
     (k, v), = d["cpu_below"].items()
-    assert "exact-gpu-jpeg" in k and str(os.cpu_count()) in k
+    assert "exact-gpu-jpeg" in k and f"{egj._cpus.cpus()} threads" in k
     r = egj.device_report()["cpu_below"]
     end = "" if want == 200_000 else ", at the end of the range (clamped)"
     if end:                                        # an end: used here, kept once a later process 10 minutes on agrees

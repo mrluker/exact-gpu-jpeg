@@ -12,6 +12,8 @@ import threading
 import zlib
 from collections import OrderedDict
 
+from . import _cpus
+
 CHUNK = 65536                  # bytes per leaf of the identity (check_value); also the light check's head
 CHECKS = ("full", "light")
 # Images below this many pixels are not kept. 0: every image is. Measured on a GTX 1070 (bench/repeat_sizes.py): a
@@ -27,7 +29,7 @@ def _threads():
         with _pool_lock:
             if _pool is None:
                 from concurrent.futures import ThreadPoolExecutor
-                _pool = ThreadPoolExecutor(min(8, os.cpu_count() or 1), thread_name_prefix="egj-check")
+                _pool = ThreadPoolExecutor(min(8, _cpus.cpus()), thread_name_prefix="egj-check")
     return _pool
 
 

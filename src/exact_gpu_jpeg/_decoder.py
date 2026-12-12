@@ -18,14 +18,89 @@ LB = 10                    # Huffman lookup-table bits (must match _kernels.cu)
 NT = 6                     # Huffman table slots (must match _kernels.cu)
 
 
-def chunking(ne):
+REF_RESIDENT = 15 * 2048    # resident threads of the GTX 1070 (15 SMs x 2048) the chunk sizes were measured on
+MIN_CHUNK_BITS = 512
+_card = {}
+
+
+def card_shift(dev):
+    """How many halvings of the chunk size this card gets: log2 of its resident-thread capacity (SMs x threads a
+    SM) over the GTX 1070's, rounded, at least 0. A card with three or more times the 1070's capacity gets chunks a
+    quarter as long, so that a file still has about as many chunks a resident thread as on the card the sizes were
+    measured on. EGJ_CHUNK_SHIFT pins it (0: the 1070's sizes on any card)."""
+    pinned = env_int("EGJ_CHUNK_SHIFT", -1, 0, 8)
+    if pinned >= 0:
+        return pinned
+    return _card_info(dev)[0]
+
+
+def _card_info(dev):
+    """(shift, resident threads) of the card. EGJ_CARD_SMS replaces the card's SM count (testing: the GTX 1070
+    sized as a 170-SM card); it is read at every call, and a result made with it is not kept."""
+    sms = env_int("EGJ_CARD_SMS", 0, 1, 1 << 16)
+    r = None if sms else _card.get(dev)
+    if r is None:
+        try:
+            a = cp.cuda.Device(dev).attributes
+            resident = (sms or a["MultiProcessorCount"]) * a["MaxThreadsPerMultiProcessor"]
+        except Exception:                          # noqa: BLE001 (no card attributes: the measured sizes)
+            resident = REF_RESIDENT
+        import math
+        r = (max(0, round(math.log2(max(resident, 1) / REF_RESIDENT))), resident)
+        if not sms:
+            _card[dev] = r
+    return r
+
+
+def card_resident(dev):
+    return _card_info(dev)[1]
+
+
+CHUNK_BANDS = (200_000, 6_000_000)       # the entropy-coded sizes where chunking()'s measured sizes change
+
+
+def chunking(ne, dev=None, kind="single", band_ne=None):
     """(bits per chunk, checkpoints per chunk) for ne bytes of entropy-coded data. Chunks: one thread each in the
     synchronisation passes; the write pass decodes each piece between checkpoints with its own thread. Measured
     on a GTX 1070 (bench/results/speed/s6_*, bench/results/20261117/call_floor.md): small files want many short
-    chunks, large ones fewer long ones. EGJ_CHUNK_BITS / EGJ_NCP override (testing)."""
-    S = env_int("EGJ_CHUNK_BITS", 0, 64, 1 << 20) or (1024 if ne < 200_000 else 2048 if ne < 6_000_000 else 8192)
+    chunks, large ones fewer long ones. On a card with more resident threads (dev given) the sizes are halved
+    card_shift(dev) times, down to MIN_CHUNK_BITS; dev None gives the measured sizes, which a decode redone after
+    its eager passes did not settle uses (see Decoder._decode). EGJ_CHUNK_BITS / EGJ_NCP override (testing)."""
+    S = env_int("EGJ_CHUNK_BITS", 0, 64, 1 << 20)
+    if not S:
+        S = 1024 if ne < CHUNK_BANDS[0] else 2048 if ne < CHUNK_BANDS[1] else 8192
+        if dev is not None:
+            S = max(MIN_CHUNK_BITS, S >> card_shift(dev))
+            # kind "single" (one image) or "batch" (a set's total; band_ne: its median image, which picks the
+            # tuned band): the size measured on this card by the tuner (_tune), where it has one for the band and
+            # nothing is pinned; "rule": the rule above
+            if kind != "rule" and env_int("EGJ_CHUNK_SHIFT", -1, 0, 8) < 0:
+                from . import _tune
+                t = _tune.table(dev)
+                if t:
+                    edges = _tune.SINGLE_BANDS if kind == "single" else _tune.BATCH_BANDS
+                    bn = ne if kind == "single" or band_ne is None else band_ne
+                    S = t.get(kind, {}).get(_tune.band(edges, bn), S)
     ncp = env_int("EGJ_NCP", 0, 1, 255) or max(S // 512, 8) - 1
     return S, ncp
+
+
+def suggested_in_flight(dev, rule=False):
+    """How many decodes to keep in flight on this card (decode_async on that many Decoders, or that many threads
+    with a Decoder each): 2 on a card the size of a GTX 1070, 2 more for each further 1070's worth of resident
+    threads, at most 8. On the 1070, 2 threads gave 4% (24 MP) to 0% (2 MP) more images a second than 1, and 8 gave
+    9 to 17% (bench/big_gpu.py); bigger cards keep more work queued before they are full. EGJ_IN_FLIGHT pins it."""
+    pinned = env_int("EGJ_IN_FLIGHT", 0, 1, 64)
+    if pinned:
+        return pinned
+    if not rule:                               # measured by the tuner (decode_batch calls, the middle size band)
+        from . import _tune
+        t = _tune.table(dev, start=False)
+        if t and t.get("flight"):
+            f = t["flight"]
+            return f.get(1) or f[max(f)]
+    import math
+    return max(2, min(8, 2 * math.ceil(card_resident(dev) / REF_RESIDENT)))
 
 
 SMALL_TABLE_SEGS = 16384     # up to these restart intervals and chunks, one kernel builds the chunk table
@@ -492,6 +567,8 @@ class DecodeJob:
         self._res = out if queued is None else None
         self._done = queued is None
         self._exc = None
+        self._release = None                   # the GPU memory reservation (_share) of a queued job: given back when
+        #                                        it is concluded, or by this finalizer when it never is
 
     def result(self):
         if self._done:
@@ -509,6 +586,13 @@ class DecodeJob:
         d, q = self.dec, self._q
         if d._job is self:
             d._job = None
+        if self._release is not None:          # the reservation goes back to the decoder while it concludes (a redo
+            got = self._release.detach()       # decodes within it) and is given back at the end
+            self._release = None
+            if got is not None:
+                from . import _share
+                _share.unpark(d.device.id, got[2][1])
+                d._grant += got[2][1]
         buf, h, colorspace, timings, s0, marks, ev = q.ctx
         d._redone = False
         # If the eager passes did not settle, _conclude decodes again. That decode must be this job's: into the
@@ -531,6 +615,7 @@ class DecodeJob:
             d.reason, r = _selfcheck.gpu_error(d.device.id, e), None
         finally:
             d._out, d._epi, d.fast_dct, d.fast_upsample, d.strict = now
+            d._release_grant()                 # the job's GPU memory reservation (_share), held since it was queued
         self.redone = d._redone
         self.reason = d.reason if r is None else None
         self.warning = d.warning if r is not None else None
@@ -607,6 +692,16 @@ class Decoder:
         self._raw_ahead = None              # ... its device copy, for the decode that takes it
         self.reason = None
         self.reasons = []                    # decode_batch: why each declined image was declined
+        self._cmemo = {}                     # decode_batch: chunk sizes by band, read once a call
+        self._med_ne = 0                     # decode_batch: the median entropy-coded bytes of the group's images
+        self._grant = 0                      # GPU memory this decoder has reserved from the process's budget
+        self.set_images = None               # decode_batch: images a set at most, pinned by the caller (else
+        #                                      EGJ_SET_IMAGES, else the size the tuner measured for the band, else
+        #                                      as many as fit)
+        self._bslots = None                  # decode_batch: two page-locked staging slots (_batch._Slot), made at
+        #                                      the first batch
+        self.batch_notes = []                # decode_batch: why an image went through decode() one by one (None:
+        #                                      it shared a set of launches, or was declined first)
         self.stats = {}
 
     FIRST_PIECE = 1 << 18                    # streamed reads (_open_streamed): first piece, for the header
@@ -801,6 +896,12 @@ class Decoder:
         if not isinstance(r, _Queued):            # concluded already (e.g. a decode with host checks)
             return DecodeJob(self, None, r)
         self._job = DecodeJob(self, r, r.out)
+        if self._grant:                            # the job holds this decode's reservation until it is concluded
+            import weakref
+            from . import _share
+            _share.park(self.device.id, self._grant)
+            self._job._release = weakref.finalize(self._job, _share.release, self.device.id, self._grant, True)
+            self._grant = 0
         return self._job
 
     def decode_batch(self, srcs, colorspace="RGB", *, dtype="uint8", layout="HWC", scale=None, bias=None):
@@ -821,6 +922,7 @@ class Decoder:
         if why is not None:                       # the GPU path is off for this process (see _selfcheck)
             srcs = list(srcs)
             self.reason, self.reasons, self.stats = why, [why] * len(srcs), {}
+            self.batch_notes = [None] * len(srcs)
             self.warnings = [None] * len(srcs)
             return [None] * len(srcs)
         from . import _route
@@ -1008,6 +1110,7 @@ class Decoder:
         self._host("read, parse")
         self.stats["subsampling"] = h.subsampling
         self.stats["restart_interval"] = h.dri
+        out = None
         try:
             with self.device, self.stream:
                 out = self._decode(buf, h, colorspace, timings)
@@ -1022,7 +1125,16 @@ class Decoder:
             self._guards = []
             self.reason = _selfcheck.gpu_error(self.device.id, e)
             return None
+        finally:
+            if not isinstance(out, _Queued):       # (a queued decode_async keeps its reservation until its job
+                self._release_grant()              # is concluded)
         return out
+
+    def _release_grant(self):
+        if self._grant:
+            from . import _share
+            _share.release(self.device.id, self._grant)
+            self._grant = 0
 
     def _decode(self, buf, h, colorspace, timings, eager=True):
         s = self.stream
@@ -1045,7 +1157,11 @@ class Decoder:
         n = len(buf)
         s0 = h.scan_start
         ne = n - s0
-        S, NCP = chunking(ne)
+        # A redo (the eager passes did not settle) takes the chunk sizes measured on the GTX 1070, not the card's
+        # shorter ones: flat images coded with optimised tables settle in fewer passes with longer chunks (on a
+        # 170-SM card three such files needed more than MAX_SYNC_PASSES at 512 bits, and 4 to 5 at 1024). The
+        # passes a file needs do not depend on the card, so a redo settles wherever it settles on the 1070.
+        S, NCP = chunking(ne, self.device.id if eager else None)
         if self.S:
             S = int(self.S)
             NCP = env_int("EGJ_NCP", 0, 1, 255) or max(S // 512, 8) - 1
@@ -1066,11 +1182,24 @@ class Decoder:
         if self.canary:
             need += 24 * 2 * self.GUARD            # the test mode's guard bands, two for each of about 24 buffers
         budget = self.max_gpu_bytes
-        if budget is None:
-            budget = _selfcheck.budget(self.device.id)     # 90% of the free GPU memory
-        if need > budget:
-            self.reason = f"needs about {need >> 20} MB of GPU memory, more than allowed ({budget >> 20} MB)"
-            return None
+        from . import _share
+        if budget is None and not _share.enabled():          # (EGJ_SHARE=0: the old per-decoder budget, for A/B)
+            budget = _selfcheck.budget(self.device.id)
+        if budget is not None:                     # this decoder's own budget (as before)
+            if need > budget:
+                self.reason = f"needs about {need >> 20} MB of GPU memory, more than allowed ({budget >> 20} MB)"
+                return None
+        elif self._grant < need:                   # the process's one budget for the device (_share): reserve
+            _share.release(self.device.id, self._grant)
+            self._grant = 0
+            g, cap, held = _share.acquire(self.device.id, need)
+            if g is None:
+                self.reason = (f"needs about {need >> 20} MB of GPU memory, more than allowed ({cap >> 20} MB)"
+                               if need > cap else
+                               f"needs about {need >> 20} MB of GPU memory, held by other decodes of this process "
+                               f"for {_share.WAIT_S:g} s")
+                return None
+            self._grant = g
         mark("memory check")
         self._guards = []
         A = self._alloc
@@ -1161,6 +1290,7 @@ class Decoder:
             self.reason = "Huffman chunks did not synchronise"
             return None
         self.stats["passes"] = passes
+        self.stats["chunk_bits"] = S
         del st_out
         seglen = dri * bpm if dri else nblk
         if small:                                  # one launch (cnt is scanned in place)

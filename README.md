@@ -4,11 +4,12 @@
 libjpeg-turbo's and encoded files equal Pillow's (libjpeg-turbo), byte for byte.** Every number and every test
 result here is from one PC, a GTX 1070 on Windows 10, unless it says otherwise.
 
-**Since 0.1.0:** a development build (the coming 0.2.0) has run on two rented cards under Linux, an A100 and an RTX
+**0.2.0 is for big and cloud GPUs.** Development builds of it ran on two rented cards under Linux, an A100 and an RTX
 5090, on 2026-12-04, every output identical to libjpeg-turbo's. Decoding batches on the A100 it was ahead of nvJPEG's
 hardware JPEG engine from 1 MP up (2 MP: 8,508 images/s against 3,161; 24 MP: 834 against 267) and behind it below
-that (0.25 MP: 15,437 against 18,262). These are single runs; 0.2.0 will carry repeated measurements.
-<!-- numbers: development branch, docs/big-gpus.md, "Against libjpeg-turbo and nvJPEG on the A100" (bench/max_throughput.py, commit 8315bae6) -->
+that (0.25 MP: 15,437 against 18,262). These are single runs of builds from before the final 0.2.0, which has not
+itself run on those cards: [every row, with the ones it loses](#an-a100-and-an-rtx-5090-single-runs-of-development-builds).
+<!-- numbers: bench/results/20261204/max_throughput_a100_8315bae6.json, bench/results/20261204/max_throughput_rtx5090_8b2062ec.json -->
 
 ![exact-gpu-jpeg on a GTX 1070: a 30 MP camera photo decodes in 11.3 ms against 164 ms for nvJPEG and 185 ms for libjpeg-turbo on one CPU core; its pixels are identical to libjpeg-turbo on 102 of 102 public test JPEGs, nvJPEG's on 0 of 102.](docs/images/headline.svg)
 
@@ -104,7 +105,7 @@ it; a file the GPU path cannot reproduce exactly goes to libjpeg-turbo too; ever
 list is decoded as one GPU batch. Every route gives the same bytes. A program can also split a stream of files
 between GPU threads and libjpeg-turbo threads. On this PC that paid for small and mid-size images (1.46x two GPU
 threads alone at 2 MP, 1.09x at 6 MP, 1.06x on 30 MP camera photos) and not at 12 and 24 MP (0.97x and 0.95x).
-0.1.0 does not make this split by itself; how to: [Decode many files in one call](docs/batches.md). For encodes, an
+The library does not make this split by itself; how to: [Decode many files in one call](docs/batches.md). For encodes, an
 exact split (Pillow on the CPU threads) did not pay.
 
 ![Routing in exact-gpu-jpeg: on every call the library sends one small image, or a file the GPU cannot reproduce exactly, to libjpeg-turbo on the CPU, and everything else to the GPU; a program can also split a stream between 2 GPU threads and libjpeg-turbo threads, which on this PC paid at 2 and 6 MP and on 30 MP photos and not at 12 and 24 MP.](docs/images/routing.svg)
@@ -132,11 +133,17 @@ exact split (Pillow on the CPU threads) did not pay.
 - **Progressive files** go to the CPU decoder, so they cost libjpeg-turbo's decode plus the upload: slower than
   libjpeg-turbo alone (338 to 400 ms against 288 to 358 ms for 8K files). nvJPEG decodes them on the GPU, faster,
   with different pixels.
-- **Small images on a card with a hardware JPEG engine** (A100 class): in one run of a development build, nvJPEG's
-  engine and libjpeg-turbo on 27 CPU threads decoded more 0.25 MP images a second (18,262 and 24,882 against 15,437).
-<!-- numbers: bench/results/20261118/nvjpeg_direct.json (one at a time, batches); bench/results/20261118/encode.json; bench/results/20261118/idle_gpu.json; bench/results/20261118/public_files.json (progressive); bench/results/20261118/small_image.json (CPU route: medians of 8, limit_at_start 259,010) and bench/results/20261118/reproduce.conditions.json (cpu_below_before_run 166,294) -->
+- **Batches of very small images.** At 0.05 MP libjpeg-turbo on all eight threads decodes 19,158 images a second,
+  against 14,115 for a batch here.
+- **Small images on big cards** (single runs of development builds). On the A100, nvJPEG's hardware JPEG engine and
+  libjpeg-turbo on 27 CPU threads both decoded more images a second up to 0.25 MP (there 18,262 and 24,882 against
+  15,437). On the RTX 5090 nvJPEG did at 0.01 and 0.05 MP, and libjpeg-turbo on 12 threads at 0.01 MP.
+- **Very large images on the A100 with the settings that build chose by itself:** at 100 MP, 43 and 45 images a
+  second in two runs, against 66 for nvJPEG's hardware engine. With `EGJ_TUNE=off` it was 134.
+<!-- numbers: bench/results/20261206/max_throughput_1070.json (0.05 MP batches); bench/results/20261204 (A100, RTX 5090); bench/results/20261118/nvjpeg_direct.json (one at a time, batches); bench/results/20261118/encode.json; bench/results/20261118/idle_gpu.json; bench/results/20261118/public_files.json (progressive); bench/results/20261118/small_image.json (CPU route: medians of 8, limit_at_start 259,010) and bench/results/20261118/reproduce.conditions.json (cpu_below_before_run 166,294) -->
 
-Measured on one PC: an NVIDIA GTX 1070 (2016, 8 GB) and an Intel i7-6700, on Windows 10.
+Measured on one PC, except where an A100 or an RTX 5090 is named: an NVIDIA GTX 1070 (2016, 8 GB) and an Intel
+i7-6700, on Windows 10.
 
 ### Against nvJPEG and libjpeg-turbo, on a GTX 1070
 
@@ -188,6 +195,96 @@ two encoders need not mean the same thing by "quality 95".
 **The public set.** `python bench/public_set.py out.json` repeats these checks and times on your own GPU: it downloads
 imagecompression.info's 8-bit test images and libjpeg-turbo's three benchmark frames, checks the archives' SHA-256
 and makes the 102 JPEGs in memory ([Reproduce the benchmark](docs/benchmarks.md#the-public-image-set)).
+
+### Version 0.2.0 on the GTX 1070, measured three times
+
+**Many images at once** (images per second: each cell is the median of three rounds, with the lowest and highest in
+brackets; exact-gpu-jpeg: one `Decoder` on one thread, the whole set in one `decode_batch` call, the tuner on as
+by default; nvJPEG at the fastest of its back ends, batched, on one or two threads; libjpeg-turbo on 8 threads):
+
+| set | exact-gpu-jpeg | nvJPEG at its fastest | libjpeg-turbo, 8 threads | vs nvJPEG | vs libjpeg-turbo |
+|---|---|---|---|---|---|
+| 0.05 MP, 64 images | 14,115 (14,076–14,398) | 3,896 (3,890–3,905) | **19,158** (19,122–19,363) | 3.6× faster | 0.74× (slower) |
+| 0.25 MP, 64 images | **7,536** (7,495–7,573) | 1,543 (1,453–1,545) | 4,893 (4,811–4,929) | 4.9× faster | 1.5× faster |
+| 2 MP, 64 images | **1,768** (1,761–1,773) | 231 (230–232) | 536 (535–545) | 7.6× faster | 3.3× faster |
+| 6 MP, 64 images | **669** (667–671) | 74 (70–74) | 189 (186–190) | 9.0× faster | 3.5× faster |
+| 24 MP, 12 images | **173** (173–174) | 20 (17–21) | 50 (50–51) | 8.6× faster | 3.4× faster |
+| the 17 public-set photos (1.2 to 39 MP, quality 95) | **320** (317–321) | 36 (36–37) | 93 (92–94) | 8.9× faster | 3.4× faster |
+<!-- numbers: bench/results/20261206/max_throughput_1070.json (best ours, cpu and nvjpeg rows of each set); 0.1.0 against 0.2.0: bench/results/20261205/version_ab_1070.json -->
+
+One run on 2026-12-06 of `python bench/max_throughput.py out.json --sweep --rounds 3 --sizes 0.05,0.25,2,6,24
+--sets 0.05mp_q90_420,0.25mp_q90_420,2mp_q90_420,6mp_q90_420,24mp_q90_420,public_q95_420 --batches 64 --streams 1
+--seconds 2 --no-host`, from the JPEG bytes in host memory to the decoded RGB image on the GPU. The size sets are made by the benchmark itself (quality 90, 4:2:0), not
+the photo crops of the tables above, and the harness is another, so rows do not compare across the two. The rounds
+are interleaved: exact-gpu-jpeg's cells among themselves, then nvJPEG's and libjpeg-turbo's among themselves. Every
+output was checked: exact-gpu-jpeg's identical to libjpeg-turbo's on every image, nvJPEG's on none (its largest
+difference 69 to 110 levels, by set). On this card the tuner keeps the fixed rule: none of its choices beat the rule side by side (three interleaved
+rounds, whole calls) by more than 3% and the noise, so `auto` and `EGJ_TUNE=off` ran the same settings; what it is
+for is large cards ([Big and cloud GPUs](docs/big-gpus.md)).
+
+### An A100 and an RTX 5090: single runs of development builds
+
+**Read these as the shape of the curve, not as figures for 0.2.0.** Each table is one run, on 2026-12-04, on a
+rented Linux machine, of a development build from before the final 0.2.0: commit `8315bae6` on the A100,
+`8b2062ec` on the RTX 5090 (that history is not public). The final 0.2.0 has not run on either card; its tuner and
+its memory budget changed after those builds. No build ran twice on the same card, so there are no medians or ranges to give.
+
+Images per second; in brackets, the number of images in the set. Bold: the fastest of the three.
+
+**A100** (SXM4, 80 GB), 27 CPUs of an AMD EPYC 7763 machine:
+
+| images | exact-gpu-jpeg | nvJPEG at its fastest (the card's hardware JPEG engine, every row) | libjpeg-turbo, 27 threads | vs nvJPEG | vs libjpeg-turbo |
+|---|---|---|---|---|---|
+| 0.01 MP (64) | 22,724 | **82,654** | 51,478 | 0.27× (slower) | 0.44× (slower) |
+| 0.05 MP (64) | 19,400 | 52,110 | **54,610** | 0.37× (slower) | 0.36× (slower) |
+| 0.25 MP (64) | 15,437 | 18,262 | **24,882** | 0.85× (slower) | 0.62× (slower) |
+| 1 MP (64) | **13,030** | 5,865 | 7,041 | 2.2× faster | 1.9× faster |
+| 2 MP (64) | **8,508** | 3,161 | 3,720 | 2.7× faster | 2.3× faster |
+| 2 MP, quality 75 (64) | **12,078** | 3,804 | 4,719 | 3.2× faster | 2.6× faster |
+| 2 MP, quality 95, 4:4:4 (64) | **6,152** | 1,689 | 1,897 | 3.6× faster | 3.2× faster |
+| 6 MP (64) | **3,931** | 1,182 | 1,245 | 3.3× faster | 3.2× faster |
+| 12 MP (16) | **2,213** | 504 | 252 | 4.4× faster | 8.8× faster |
+| 24 MP (12) | **834** | 267 | 116 | 3.1× faster | 7.2× faster |
+| 48 MP (6) | **349** | 102 | 55 | 3.4× faster | 6.3× faster |
+| 100 MP (4) | **77** | 66 | 22 | 1.2× faster | 3.5× faster |
+| the public set, quality 95 (17) | **2,474** | 336 | 439 | 7.4× faster | 5.6× faster |
+
+**RTX 5090** (32 GB, no JPEG engine nvJPEG could use), 12 CPUs of an AMD EPYC 7543 machine:
+
+| images | exact-gpu-jpeg | nvJPEG at its fastest | libjpeg-turbo, 12 threads | vs nvJPEG | vs libjpeg-turbo |
+|---|---|---|---|---|---|
+| 0.01 MP (64) | 17,235 | **56,676** | 26,702 | 0.30× (slower) | 0.65× (slower) |
+| 0.05 MP (64) | 23,372 | **24,107** | 19,630 | 0.97× (slower) | 1.2× faster |
+| 0.25 MP (64) | **15,687** | 6,413 | 9,174 | 2.4× faster | 1.7× faster |
+| 1 MP (64) | **11,297** | 1,950 | 2,155 | 5.8× faster | 5.2× faster |
+| 2 MP (64) | **7,218** | 1,092 | 1,251 | 6.6× faster | 5.8× faster |
+| 2 MP, quality 75 (64) | **11,739** | 1,625 | 1,630 | 7.2× faster | 7.2× faster |
+| 2 MP, quality 95, 4:4:4 (64) | **6,196** | 537 | 687 | 11.5× faster | 9.0× faster |
+| 6 MP (64) | **4,089** | 420 | 471 | 9.7× faster | 8.7× faster |
+| 12 MP (16) | **2,377** | 81 | 214 | 29.4× faster | 11.1× faster |
+| 24 MP (12) | **702** | 41 | 119 | 17.1× faster | 5.9× faster |
+| 48 MP (6) | **220** | 20 | 57 | 11.1× faster | 3.9× faster |
+| 100 MP (4) | **120** | 10 | 29 | 12.7× faster | 4.2× faster |
+| the public set, quality 95 (17) | **1,663** | 60 | 198 | 27.6× faster | 8.4× faster |
+<!-- numbers: bench/results/20261204/max_throughput_a100_8315bae6.json, bench/results/20261204/max_throughput_rtx5090_8b2062ec.json -->
+
+- **What a cell is.** `bench/max_throughput.py --sweep`, about 3 seconds a setting, from the JPEG bytes in host memory
+  to the RGB image on the GPU. Each decoder gets the fastest of the settings tried: for exact-gpu-jpeg up to nine
+  (calls of 1, 16 or 64 images on 1, 2 or 4 decoders), for nvJPEG each back end on 1 or 2 threads (12.3.5, batches of
+  the whole set). The best of several single runs flatters whoever had more settings to try.
+- **What the library chose by itself** on the A100 was often slower than the table: 34 to 44% from 12 MP up, 28 to
+  31% on the public set ([the tuner's own rows](docs/big-gpus.md#what-the-library-sets-by-itself-the-tuner)). With its
+  tuner off it was faster than the table at 24 MP (936) and 100 MP (134). The RTX 5090 run did not measure either.
+- **How far a single run can be trusted.** The build that ran on the RTX 5090 also ran on the A100: it was 10 to 23%
+  faster there than the table from 0.01 to 2 MP at quality 90 (2 MP: 10,498) and slower from 12 MP up (24 MP: 312
+  against 834).
+  <!-- numbers: bench/results/20261204/max_throughput_a100_8b2062ec.json -->
+- **Outputs.** exact-gpu-jpeg's were identical to libjpeg-turbo's on every image of every set, and on 102 of 102
+  public-set JPEGs, one at a time and in batches, on both cards. nvJPEG's were identical on none.
+- The sets are the benchmark's own (quality 90, 4:2:0 unless named), and the 17 public-set images. libjpeg-turbo's
+  rate a megapixel on the A100's machine falls by more than half between 6 and 12 MP; the cause was not looked into.
+
+More on both cards: [Big and cloud GPUs](docs/big-gpus.md).
 
 ### The claim
 
@@ -245,19 +342,40 @@ data = egj.encode(img, quality=90, subsampling="444", icc_profile=icc, exif=exif
 - [When something is wrong](docs/troubleshooting.md): symptom, cause and fix.
 - [Who it is for](docs/use-cases.md): photo editors, culling, re-exports, image servers, training loops; and who not.
 - [How it works, limits, what is not done](docs/how-it-works.md): the design, safety, limitations, prior work.
+- [Big and cloud GPUs](docs/big-gpus.md): the tuner, one memory budget for several decoders, small images and the host, CPU counts and NUMA on rented machines, how to measure honestly.
 - [Every name, option and variable](docs/reference.md): the full reference.
 - [White paper](docs/white-paper.md): the method, the evidence, every measurement and the limits, in one document.
 
 ## Tested configuration
 
-The only one: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1)
+The only one for this release: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1)
 with driver 560.94, Python 3.12, CuPy 14.2.0 with the CUDA 12.9 runtime packages from pip. A clean install was
 checked on that PC: a new virtual environment, every package from downloaded wheels only, no CUDA Toolkit and no
 CUDA environment variables, then the examples above, the test suite and `bench/reproduce.py`. That cannot show
-how a different driver, GPU or operating system behaves: Linux, newer GPUs and CUDA 11 should work (nothing in the
-kernels is specific to this card) but have not been run; see [Not done yet](docs/how-it-works.md#not-done-yet).
+how a different driver, GPU or operating system behaves. Development builds before 0.2.0 ran under Linux on an A100 and
+an RTX 5090 (driver 595.112.07, Python 3.12, CuPy 14.2.0), [with identical pixels](#an-a100-and-an-rtx-5090-single-runs-of-development-builds);
+0.2.0 itself has not been run there, and CUDA 11 has not been run at all; see [Not done yet](docs/how-it-works.md#not-done-yet).
 
-Status: version 0.1. Changes: [CHANGELOG.md](CHANGELOG.md).
+Status: version 0.2.0. Changes: [CHANGELOG.md](CHANGELOG.md).
+
+### Running on cloud machines
+
+Two things a rented container machine does differently, seen on RunPod with an RTX 5090 and an A100:
+
+- **CPU count.** `os.cpu_count()` there is the host's (120 and 256), not the container's share (a cgroup quota of
+  12.75 and 27.2 CPUs). `egj.cpus()` reads the quota; the library uses it wherever it sizes a thread pool, and a
+  program splitting work between the GPU and CPU threads should too. `EGJ_CPUS` pins it.
+- **Host memory.** The library allocates no large host arrays per decode (images stay on the GPU; the input buffer
+  is page-locked once and reused). A program that copies images back should do the same: one page-locked buffer,
+  reused (`img.get(out=host)`, see [Back to host memory](docs/decode.md#back-to-host-memory)). On one A100 host,
+  new NumPy memory with NumPy's huge-page advice stalled: 120 MB took 7.6 s, against 0.065 s with
+  `NUMPY_MADVISE_HUGEPAGE=0`. On the 5090's host the advice made it faster. Time a large `np.empty` + fill once on a
+  new machine, and set `NUMPY_MADVISE_HUGEPAGE=0` only where it stalls (`tools/pod/pod_setup.sh` does this check).
+- **CPU threads beside the GPU.** The thread that feeds the GPU needs its own core. With 27 CPUs (the A100's
+  quota), in single runs of a development build, libjpeg-turbo threads beside the GPU added 17% (2 MP: 9,449 to 11,086 images/s); with 12 (the 5090's) they
+  took 8% away (9,466 to 8,750), the GPU being fast enough that its feeder was the limit. Measure before splitting
+  a stream between the two (`bench/max_throughput.py`, `bench/hybrid_throughput.py`).
+<!-- numbers: bench/results/20261204/max_throughput_a100_badf2aa1.json, bench/results/20261204/max_throughput_rtx5090_badf2aa1.json -->
 
 ## Credit
 

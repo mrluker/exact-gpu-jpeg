@@ -83,7 +83,8 @@ for mp, ss in [(0.02, 2), (0.05, 2), (0.1, 2), (0.1, 0), (0.15, 2), (0.2, 2), (0
     for k in range(36):
         b = io.BytesIO()
         im = photos[k % len(photos)]
-        im.crop((0, 0, im.width - 100 * (k // len(photos)), im.height)).resize((w, h), Image.LANCZOS).save(
+        dx = (k // len(photos)) * max(1, im.width // 100)       # distinct crops, at most 35% narrower (36 files from
+        im.crop((0, 0, im.width - dx, im.height)).resize((w, h), Image.LANCZOS).save(        # even one small photo)
             b, "JPEG", quality=90, subsampling=ss)
         data.append(b.getvalue())
     info = {}

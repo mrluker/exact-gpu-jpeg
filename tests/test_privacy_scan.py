@@ -30,3 +30,15 @@ def test_the_scan_finds_what_it_should(tmp_path):
     hits = m.scan(str(tmp_path), extra=["machine-name-xyz"])
     kinds = sorted(w for _, _, w in hits)
     assert kinds == ["account or machine name", "e-mail address", "user-profile path", "user-profile path"], hits
+
+
+@pytest.mark.skipif(not os.path.exists(TOOL), reason="tools/ is not part of this copy (an installed package)")
+def test_system_accounts_are_not_names(monkeypatch):
+    """Run as root (a container) the scan must not flag every "root" in the tree."""
+    spec = importlib.util.spec_from_file_location("privacy_scan", TOOL)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    monkeypatch.setenv("USER", "root")
+    monkeypatch.setenv("USERNAME", "root")
+    monkeypatch.setattr(m.getpass, "getuser", lambda: "root")
+    assert "root" not in m.names([])

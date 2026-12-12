@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.2.0 (2026-12-12): big and cloud GPUs
+
+From two rented cards (an A100 and an RTX 5090, 2026-12-04); the details are in [docs/big-gpus.md](docs/big-gpus.md).
+The README's new GTX 1070 figures were measured three times (medians with the lowest and highest). Its A100 and RTX
+5090 figures are single runs of development builds (commits 8315bae6 and 8b2062ec); the final 0.2.0 has not run on
+those cards. On the GTX 1070, `decode_batch` of the same
+files decodes 3 to 6% more images a second than 0.1.0 (0.25 to 24 MP, three interleaved rounds:
+`bench/results/20261205/version_ab_1070.json`).
+
+- **The library tunes itself to the card.** `egj.tune()`, and by default a background measurement while the program
+  is idle: the Huffman chunk sizes (one image at a time and for batches), the size of the sets `decode_batch` splits a
+  call into (one by one included) and the decodes to keep in flight, per band of image size, on built-in generated
+  images; every candidate checked against the fixed rule's pixels, and every choice kept only when a side-by-side
+  run against the rule (three interleaved rounds; whole `decode_batch` calls for batches) beats it by more than 3%
+  and more than its noise (on the GTX 1070 none did: the rule stays there). Cached per GPU, driver and version; `EGJ_TUNE`
+  (background / now / off), pins that win (`Decoder.set_images`, `EGJ_SET_IMAGES`, `EGJ_IN_FLIGHT`, `EGJ_CHUNK_BITS`,
+  `EGJ_CHUNK_SHIFT`), every value and its source in `device_report()["tuning"]`, one stderr line a band
+  (`EGJ_TUNE_LOG=0`: none).
+- **`decode_batch` on big cards:** a set is closed before its Huffman chunks pass the chunk table's limit (a large
+  call used to go one by one, silently); sets of a call are even (no image left alone); the next set is prepared while the GPU decodes the last; less host work a set (two uploads
+  instead of ten, one memset instead of seven, the file data copied without the GIL). Every image that goes one by
+  one says why (`info[i]["one_by_one"]`, `Decoder.batch_notes`, `stats["one_by_one"]`).
+- **One GPU memory budget per process,** shared by every `Decoder`: a decode reserves before it allocates, waits
+  when the others hold what it needs, and a batch plans within what they leave (before, two decoders could together
+  plan more than the card has). The pool's unused blocks go back when the driver has too little free (Windows
+  pages GPU memory instead of failing). `EGJ_SHARE_LOG`, `stats["memory_shared"]`.
+- **A decode whose quick passes did not settle** is redone at the chunk sizes measured on the GTX 1070, where it
+  settles: flat images with optimised tables no longer fall back to the CPU on large cards.
+- **Robustness** (from an independent audit of this work): a declined decode inside the tuner, an interrupted batch
+  call or a missing staging slot no longer turns the GPU path off; queued `decode_async` jobs do not make other
+  decodes wait for memory; the background tuner never measures under the program's load and never saves an
+  incomplete table; the settings file keeps the tuner's table when the CPU crossover is saved.
+- **`egj.cpus()`:** the CPUs the process may use (a container's cgroup quota, not the host's count); `EGJ_CPUS`.
+- **Benchmarks:** `bench/max_throughput.py` (the most images a second against libjpeg-turbo and nvJPEG at its best,
+  every output checked, GPU busy, power, PCIe, CPU use, a size sweep from 0.01 to 100 MP, `--rounds`),
+  `tools/public_exact.py`, the rented-GPU kit in `tools/pod/`.
+
 ## 0.1.0 (2026-11-19)
 
 First version.

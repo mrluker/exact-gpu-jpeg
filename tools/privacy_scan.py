@@ -41,6 +41,12 @@ EMAIL_OK_DOMAINS = (b"example.com", b"example.org", b"example.net")
 NOT_EMAIL = re.compile(rb"\.(?:png|jpg|jpeg|py|json|md|txt|cu|svg)$", re.I)
 
 
+# System and service accounts (a container runs as root; CI runners and cloud images have their own): not a
+# person's name, and words the tree uses ("root" of a tree) would all be hits.
+SYSTEM_ACCOUNTS = {"root", "admin", "administrator", "user", "ubuntu", "runner", "nobody", "jovyan", "ec2-user",
+                   "debian", "localhost", "guest", "system"}
+
+
 def names(extra):
     out = set()
     for v in (os.environ.get("USERNAME"), os.environ.get("USER")):
@@ -53,6 +59,7 @@ def names(extra):
     for v in (socket.gethostname(), os.environ.get("COMPUTERNAME")):
         if v:
             out.add(v)
+    out = {n for n in out if n.lower() not in SYSTEM_ACCOUNTS}
     out.update(extra)
     return sorted({n for n in out if len(n) >= 3}, key=str.lower)
 

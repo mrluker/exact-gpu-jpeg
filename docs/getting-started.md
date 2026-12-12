@@ -17,8 +17,8 @@ You need an NVIDIA GPU and its driver, Python 3.10 or newer and CuPy 14. The CUD
 installed: CuPy's `ctk` extra brings the CUDA runtime and the kernel compiler (NVRTC) as pip packages.
 Install from GitHub; not on PyPI yet.
 
-Every number and test result in these docs is from one PC, a GTX 1070 on Windows 10. The library has not been run
-on Linux or on newer cards. PyTorch is optional: `out="torch"` and torch input tensors go through DLPack, without copies.
+Every number and test result in these docs is from one PC, a GTX 1070 on Windows 10, unless it says otherwise. Under
+Linux and on newer cards only development builds before 0.2.0 have run ([an A100 and an RTX 5090](big-gpus.md)). PyTorch is optional: `out="torch"` and torch input tensors go through DLPack, without copies.
 
 ## Cards older than Turing: CUDA 12
 
@@ -88,8 +88,9 @@ first decode, 1.6 s for the first encode and 7.8 s for the first batch (medians 
 python bench/reproduce.py
 ```
 
-The only tested configuration: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1) with driver
-560.94, Python 3.12, CuPy 14.2.0 with the CUDA 12.9 runtime packages from pip. Linux, newer GPUs and CUDA 11 have
+The only tested configuration of this release: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1) with driver
+560.94, Python 3.12, CuPy 14.2.0 with the CUDA 12.9 runtime packages from pip. Development
+builds before 0.2.0 ran under Linux on [an A100 and an RTX 5090](big-gpus.md); 0.2.0 itself has not, and CUDA 11 has
 not been run. `bench/reproduce.py` checks your card and prints the benchmark tables: [Reproduce the benchmark](benchmarks.md).
 
 ## Related

@@ -113,7 +113,7 @@ def test_a_failed_check_ends_in_the_cpu_decoder_with_one_warning(monkeypatch):
         assert dec.decode_async(data) is None and dec.reason == reason
         infos = []
         imgs = egj.decode([data, data], info=infos)
-        assert all(np.array_equal(i.get(), ref) for i in imgs) and infos == [dict(path="cpu", reason=reason, warning=None, warnings_checked=True)] * 2
+        assert all(np.array_equal(i.get(), ref) for i in imgs) and infos == [dict(path="cpu", reason=reason, warning=None, warnings_checked=True, one_by_one=None)] * 2
         assert egj.decode([data, data], fallback=False) == [None, None]
         with pytest.raises(RuntimeError, match="exact_gpu_jpeg: self-check failed on "):
             egj.encode(np.zeros((16, 16, 3), np.uint8))

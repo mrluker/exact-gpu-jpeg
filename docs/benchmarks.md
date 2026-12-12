@@ -480,8 +480,9 @@ threads, and whole files were faster with two threads (`bench/results/speed/s8_l
 python bench/reproduce.py                       # on a card that is not a GTX 1070, and send the output
 ```
 
-Speed on any card other than the GTX 1070; Linux; a recent GPU (Ampere or newer); a GPU with nvJPEG's hardware
-engine, where nvJPEG may well be faster; CUDA 11; NVIDIA DALI. Tried and dropped: a DC-only IDCT shortcut (no gain
+On this page, any card other than the GTX 1070, and Linux: single runs of development builds on an A100 (with
+nvJPEG's hardware engine) and an RTX 5090 are in [Big and cloud GPUs](big-gpus.md), and 0.2.0 itself has not run there.
+Nowhere: CUDA 11; NVIDIA DALI. Tried and dropped: a DC-only IDCT shortcut (no gain
 on camera photos), 15 checkpoints per chunk (slower).
 
 ## Related

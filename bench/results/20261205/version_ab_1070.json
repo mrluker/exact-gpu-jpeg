@@ -1,0 +1,99 @@
+{
+ "what": "decode_batch of the whole set in one call, images/s for 3 s, a process per version, the versions alternating over 3 rounds (0.2.0 first); files generated once (quality 90, 4:2:0, blocky images with noise): 64 of 0.25, 2 and 6 MP, 12 of 24 MP",
+ "gpu": "NVIDIA GeForce GTX 1070, driver 560.94",
+ "date": "2026-12-05",
+ "sets": {
+  "0.25mp": {
+   "v020": {
+    "rounds": [
+     7039.3,
+     7375.0,
+     7421.7
+    ],
+    "median": 7375.0,
+    "min": 7039.3,
+    "max": 7421.7
+   },
+   "v010": {
+    "rounds": [
+     6837.9,
+     6961.6,
+     6968.1
+    ],
+    "median": 6961.6,
+    "min": 6837.9,
+    "max": 6968.1
+   },
+   "gain_of_median": 0.0594
+  },
+  "2mp": {
+   "v020": {
+    "rounds": [
+     1462.4,
+     1483.1,
+     1490.1
+    ],
+    "median": 1483.1,
+    "min": 1462.4,
+    "max": 1490.1
+   },
+   "v010": {
+    "rounds": [
+     1428.0,
+     1430.6,
+     1436.7
+    ],
+    "median": 1430.6,
+    "min": 1428.0,
+    "max": 1436.7
+   },
+   "gain_of_median": 0.0367
+  },
+  "6mp": {
+   "v020": {
+    "rounds": [
+     541.0,
+     544.1,
+     548.8
+    ],
+    "median": 544.1,
+    "min": 541.0,
+    "max": 548.8
+   },
+   "v010": {
+    "rounds": [
+     522.4,
+     525.3,
+     526.0
+    ],
+    "median": 525.3,
+    "min": 522.4,
+    "max": 526.0
+   },
+   "gain_of_median": 0.0358
+  },
+  "24mp": {
+   "v020": {
+    "rounds": [
+     137.7,
+     139.0,
+     139.1
+    ],
+    "median": 139.0,
+    "min": 137.7,
+    "max": 139.1
+   },
+   "v010": {
+    "rounds": [
+     134.9,
+     134.9,
+     135.3
+    ],
+    "median": 134.9,
+    "min": 134.9,
+    "max": 135.3
+   },
+   "gain_of_median": 0.0304
+  }
+ }
+}

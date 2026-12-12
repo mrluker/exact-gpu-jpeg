@@ -4,8 +4,9 @@
 
 Each entry gives the symptom, its cause and the fix, with the command that shows it.
 
-Every number and test result in these docs is from one PC, a GTX 1070 on Windows 10. The library has not been run
-on Linux or on newer cards: on another machine, what you see may be new; please report it with
+Every number and test result in these docs is from one PC, a GTX 1070 on Windows 10, unless it says otherwise. This
+release has not been run on Linux or on newer cards (development builds have: [an A100 and an RTX
+5090](big-gpus.md)): on another machine, what you see may be new; please report it with
 `egj.device_report()` ([new GPU](new-gpu.md#what-to-send-in-a-bug-report)).
 
 ## Install on a card older than Turing

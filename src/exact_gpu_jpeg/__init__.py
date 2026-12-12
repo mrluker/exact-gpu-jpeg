@@ -23,10 +23,10 @@ from ._header import Unsupported, parse
 from ._header import env_int as _env_int
 from ._header import header_warning as _header_warning
 
-__version__ = "0.1.0"
-__all__ = ["Decoder", "Encoder", "decode", "decode_batch", "encode", "decode_cpu", "inspect", "set_cpu_decoder", "to_torch", "apply_epilogue",
+__version__ = "0.2.0"
+__all__ = ["Decoder", "Encoder", "decode", "decode_batch", "encode", "decode_cpu", "inspect", "set_cpu_decoder", "to_torch", "apply_epilogue", "cpus", "tune",
            "self_check", "device_report", "clear_settings", "FastModeUnavailable", "Unsupported", "__version__", "timing",
-           "CoefHandle", "RepeatCache"]
+           "CoefHandle", "RepeatCache", "suggested_in_flight"]
 
 
 def __getattr__(name):
@@ -516,7 +516,8 @@ def decode_batch(srcs, colorspace="RGB", *, fallback=True, device=None, out="cup
     do) are decoded together by one set of kernel launches, which is several times faster than one call per file
     for small images; every image equals what decode() returns for it, byte for byte. The options are decode()'s.
     info: optional list, filled with one dict per image ('path': 'gpu' or 'cpu', or None for a declined image
-    with fallback=False; 'reason': why the GPU path declined it). With fallback=False a declined image is None.
+    with fallback=False; 'reason': why the GPU path declined it; 'one_by_one': None if it was decoded together
+    with others, else why it went through decode() on its own). With fallback=False a declined image is None.
     Images decoded together are views of one GPU buffer: keeping one alive keeps that buffer (copy it to release
     the others). If the CPU decoder cannot read a file the GPU path declined, the call raises an error that names
     the file's index (and path), after `info` is filled for every file."""
@@ -532,6 +533,7 @@ def decode_batch(srcs, colorspace="RGB", *, fallback=True, device=None, out="cup
     finally:
         _route.leave(entered)
     reasons = list(dec.reasons)
+    notes = list(dec.batch_notes) if len(dec.batch_notes) == len(imgs) else [None] * len(imgs)
     warnings = list(dec.warnings) if len(dec.warnings) == len(imgs) else [None] * len(imgs)
     paths = ["gpu" if im is not None else None for im in imgs]
     checked = [True if im is not None else None for im in imgs]
@@ -547,8 +549,8 @@ def decode_batch(srcs, colorspace="RGB", *, fallback=True, device=None, out="cup
                 except Exception as e:                       # noqa: BLE001 - raised below, with the file named
                     failure = failure or (i, e)
     if info is not None:
-        info[:] = [dict(path=p, reason=r, warning=w, warnings_checked=c)
-                   for p, r, w, c in zip(paths, reasons, warnings, checked)]
+        info[:] = [dict(path=p, reason=r, warning=w, warnings_checked=c, one_by_one=n)
+                   for p, r, w, c, n in zip(paths, reasons, warnings, checked, notes)]
     if failure is not None:
         i, e = failure
         name = f" ({os.fspath(srcs[i])})" if isinstance(srcs[i], (str, os.PathLike)) else ""
@@ -625,14 +627,60 @@ def device_report(device=None):
     r["copy_check"] = _copycheck.report(dev)
     r["cpu_below"] = _cpu_below_report(dev)
     r["cpu_decoder"] = _cpu_decoder_report()
+    from . import _decoder
+    shift = _decoder.card_shift(dev)
+    r["work_sizing"] = dict(
+        resident_threads=_decoder.card_resident(dev), reference_resident_threads=_decoder.REF_RESIDENT,
+        chunk_shift=shift, chunk_bits={"under 200 KB": max(_decoder.MIN_CHUNK_BITS, 1024 >> shift),
+                                       "200 KB to 6 MB": max(_decoder.MIN_CHUNK_BITS, 2048 >> shift),
+                                       "6 MB and more": max(_decoder.MIN_CHUNK_BITS, 8192 >> shift)},
+        pinned=bool(os.environ.get("EGJ_CHUNK_SHIFT") or os.environ.get("EGJ_CHUNK_BITS")),
+        simulated_sms=os.environ.get("EGJ_CARD_SMS") or None)
+    r["suggested_in_flight"] = _decoder.suggested_in_flight(dev)
+    from . import _cpus, _tune
+    n, why = _cpus.cpus_info()
+    r["cpus"] = dict(count=n, decided_by=why, os_cpu_count=os.cpu_count())
+    r["tuning"] = _tune.report(dev)
     return r
+
+
+def tune(device=None, force=False):
+    """Measure this GPU's Huffman chunk sizes now (one image at a time and for batches, by size band; about 10 to
+    20 s once), keep them in the settings file and use them; returns what device_report()["tuning"] shows. Without
+    a call the library does it by itself in the background, a band at a time while the program is not decoding
+    (EGJ_TUNE=background, the default; "now": at the first decode; "off": the fixed rule). force=True measures again.
+    The pixels are the same at any chunk size: every size tried is checked against the rule's output."""
+    import cupy as cp
+    from . import _tune
+    dev = device if device is not None else cp.cuda.Device().id
+    _tune.tune(dev, force=force)
+    return _tune.report(dev)
+
+
+def cpus():
+    """How many CPUs this process may use: in a container, the cgroup's CPU quota (os.cpu_count() there is the
+    host's count), else the CPUs it may run on. EGJ_CPUS pins it. For the CPU share of a program's GPU + CPU split;
+    device_report()["cpus"] says what decided it."""
+    from . import _cpus
+    return _cpus.cpus()
+
+
+def suggested_in_flight(device=None):
+    """How many decodes to keep in flight on this GPU: decode_async on that many Decoders in turn, or that many
+    threads with a Decoder each (one Decoder per thread). 2 on a GTX 1070-sized card, more on bigger ones, at most
+    8; EGJ_IN_FLIGHT pins it. device_report() shows it, with the work sizing it comes from."""
+    import cupy as cp
+    from . import _decoder
+    return _decoder.suggested_in_flight(device if device is not None else cp.cuda.Device().id)
 
 
 def clear_settings():
     """Delete the one settings file this library writes (the measured size below which one image is decoded on
     the CPU, see cpu_below) and forget what this process measured: the fixed default applies again until the next
-    measurement. Returns True if a file was removed. Harmless at any time."""
-    from . import _route
+    measurement, and the chunk sizes the tuner measured (egj.tune). Returns True if a file was removed. Harmless at any
+    time."""
+    from . import _route, _tune
+    _tune.clear()                              # (the measured chunk sizes are in the same file)
     return _route.clear()
 
 

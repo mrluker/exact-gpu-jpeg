@@ -52,6 +52,7 @@ import statistics
 import threading
 import time
 
+from . import _cpus
 from ._header import env_int
 
 LOW, HIGH = 50_000, 500_000        # the measured value is kept in this range
@@ -138,7 +139,7 @@ def _cpu_decoder_name():
 
 def key(dev):
     from . import __version__, _selfcheck
-    return " | ".join([_selfcheck.gpu_name(dev), platform.processor() or platform.machine(), f"{os.cpu_count()} threads",
+    return " | ".join([_selfcheck.gpu_name(dev), platform.processor() or platform.machine(), f"{_cpus.cpus()} threads",
                        _cpu_decoder_name(), f"exact-gpu-jpeg {__version__}", TIMING])
 
 
@@ -186,8 +187,10 @@ def _save(dev, pixels, detail):
         try:
             with open(p, encoding="utf-8") as f:
                 d = json.load(f)
-            if not isinstance(d, dict) or not isinstance(d.get("cpu_below"), dict):
+            if not isinstance(d, dict):
                 d = {}
+            if not isinstance(d.get("cpu_below"), dict):         # (other sections, the tuner's, are kept)
+                d["cpu_below"] = {}
         except Exception:
             d = {}
         e = dict(pixels=int(pixels)) if pixels is not None else {}

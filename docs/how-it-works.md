@@ -120,8 +120,9 @@ Pillow's default kind of file only and has no batched call. Batch images are vie
 python bench/reproduce.py                       # the benchmark tables on your GPU, from generated images
 ```
 
-Tested on one GPU (GTX 1070, compute capability 6.1), Windows 10, CUDA 12 through CuPy 14. Not yet run on Linux,
-newer GPUs or CUDA 11. The bytes are libjpeg-turbo's as built for x86-64 (its C and SSE2/AVX2 code); ARM64
+Tested on one GPU (GTX 1070, compute capability 6.1), Windows 10, CUDA 12 through CuPy 14. Development
+builds before 0.2.0 ran under Linux on [an A100 and an RTX 5090](big-gpus.md), with identical pixels; 0.2.0 itself
+has not, and CUDA 11 has not been run. The bytes are libjpeg-turbo's as built for x86-64 (its C and SSE2/AVX2 code); ARM64
 builds (NEON) were not analysed. The first
 call after a pause is slower on that card: [The first call](first-call.md#the-first-call-after-a-pause).
 

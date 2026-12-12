@@ -8,6 +8,8 @@ import pytest
 # The suite runs with the small-image CPU route pinned at its fixed value: no measurement, no background thread
 # and no settings file (tests/test_route.py lifts the pin for its own tests, with a temporary settings file).
 os.environ.setdefault("EGJ_SMALL_CPU_PIXELS", "200000")
+# and with the chunk sizes of the fixed rule: no background tuning (tests/test_tune.py runs the tuner itself)
+os.environ.setdefault("EGJ_TUNE", "off")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

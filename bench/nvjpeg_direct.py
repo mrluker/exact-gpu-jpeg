@@ -53,12 +53,20 @@ class Img(C.Structure):                    # nvjpegImage_t
 
 def load_nvjpeg():
     import torchvision
-    dirs = [os.path.dirname(torchvision.__file__), os.path.join(os.path.dirname(torch.__file__), "lib")]
+    tv = os.path.dirname(torchvision.__file__)
+    # torchvision's own folder (Windows), torch/lib, and torchvision.libs: Linux wheels repaired by auditwheel keep
+    # their nvJPEG there under a hashed name (libnvjpeg.<hash>.so.12)
+    dirs = [tv, os.path.join(os.path.dirname(torch.__file__), "lib"), tv + ".libs"]
+    try:                                   # (Linux: pip's nvidia-nvjpeg package, which torch depends on)
+        import nvidia.nvjpeg
+        dirs.append(os.path.join(list(nvidia.nvjpeg.__path__)[0], "lib"))
+    except (ImportError, IndexError, AttributeError):
+        pass
     names = []
     for lib in dirs:                       # the library torchvision itself loads (its own folder on Windows)
         if hasattr(os, "add_dll_directory") and os.path.isdir(lib):
             os.add_dll_directory(lib)
-        names += sorted(glob.glob(os.path.join(lib, "nvjpeg64_*.dll")) + glob.glob(os.path.join(lib, "libnvjpeg.so*")))
+        names += sorted(glob.glob(os.path.join(lib, "nvjpeg64_*.dll")) + glob.glob(os.path.join(lib, "libnvjpeg*.so*")))
     names = names[:1]
     if not names:
         raise SystemExit("no nvjpeg library next to torchvision or torch")

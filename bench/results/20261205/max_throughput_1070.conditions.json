@@ -1,0 +1,46 @@
+{
+ "what": "bench/max_throughput.py --sweep --rounds 3 (GTX 1070, exclusive)",
+ "mode": "exclusive",
+ "gpu_mb": null,
+ "start": "2026-12-05 22:51:14",
+ "wall_s": 1188.9303782996722,
+ "returncode": 0,
+ "running_alongside": [],
+ "gpu_after": {
+  "gpu_util": 0.0,
+  "gpu_mem_mib": 563.0,
+  "gpu_temp_c": 62.0,
+  "gpu_sm_mhz": 1860.0
+ },
+ "max_min": 45.0,
+ "idle_before": {
+  "gpu_util_max": 0.0,
+  "cpu_load_max": 12.8,
+  "cpu_loads": [
+   12.8,
+   3.1,
+   2.7,
+   2.0,
+   3.1,
+   2.9,
+   2.0,
+   2.3
+  ],
+  "gpu_utils": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ok": true,
+  "rule": "8 one-second samples: GPU <= 10% in all, CPU <= 25% in at least 6 and never above 50%",
+  "gpu_mem_mib": 526.0,
+  "gpu_temp_c": 55.0,
+  "gpu_sm_mhz": 1328.0
+ },
+ "otherwise_idle": true
+}
